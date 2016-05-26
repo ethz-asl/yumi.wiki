@@ -46,7 +46,7 @@ roslaunch yumi_moveit_config demo.launch
 ```
 > The commands above run the YuMi simulation in RViz.
 
-### Running YuMi Simulation with Real Controller (on an existing YuMi)
+### Running YuMi Simulation with Real Controller (existing YuMi)
 > YuMi needs to be configured to accept ROS messages in order to be able to control YuMi from RViz (ROS). The instructions for setting up YuMi to accept ROS messages from RobotStudio (ABB software) can be found [here](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration").
 
 To run YuMi on the real controller, use the following commands but replace <robot_ip> with the IP address of your YuMi robot:
@@ -92,4 +92,6 @@ git pull origin master
 You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that "origin" is the repo from the "ethz-asl" remote or adjust the command accordingly.
 
 ## Questions?
-If you have any questions, please feel free to contact: Frederick Wachter - wachterfreddy@gmail.com
+If you have any questions, please feel free to contact: 
+
+Frederick Wachter - wachterfreddy@gmail.com
