@@ -23,7 +23,7 @@ The [setup file](https://github.com/ethz-asl/yumi/blob/master/setup_ws/setupWS.b
 7. Ask the user if they would like to add various commands to the bashrc file for easier use of the repo **_(Recommended!)_**
 8. Notify the user if the setup of the workspace has finished successfully and advise to source the bashrc file
 
-## Running YuMi on RVIZ
+## Running YuMi in RVIZ
 > Depending on whether you allowed the setup to add quick commands, running YuMi on the real or fake controller will have different commands. Both commands are listed below to run the different YuMi files, but installing the quick commands is highly recommended due to ease of use.
 
 To run YuMi in either demo mode or on the real controller, ensure that roscore is running in the background. To run roscore, run the following command in a seperate terminal:
