@@ -1,16 +1,19 @@
-Notes: - Add link for setting up YuMi in RobotStudio
-
 # Welcome to the YuMi Wiki!
 ## Initialize & Setup Workspace
 A bash file has been made in order to full initialize and setup the YuMi workspace. Please be familiar with the contents of this file before setting up the workspace
 
-In order to setup the workspace, ensure that you are in the home directory and run the following commands:
----bash
-git clone https://www.githube.com/ethz-asl/yumi
+### Run Workspace Setup Script
+In order to setup the workspace, run the following commands:
+```bash
+cd ~
+git clone https://www.github.com/ethz-asl/yumi
 bash yumi/setup_ws/setupWS.bash
----
+```
+> The commands above ensure that you are in the home directory, get the YuMi repo from GitHub, and run the setup bash script
 
+### Explanation of Workspace Setup Script
 The [setup file](https://github.com/ethz-asl/yumi/blob/master/setup_ws/setupWS.bash "YuMi Workspace Setup File") shown above will do the following sets of operations:
+
 1. Check if the folder "yumi_ws" already exists in the home directory
 2. Notify the user to read this Wiki first before continuing and ask the user if they would like to continue
 3. Ask the user if ROS Indigo is already installed. If not, it will go ahead and install it
@@ -21,68 +24,72 @@ The [setup file](https://github.com/ethz-asl/yumi/blob/master/setup_ws/setupWS.b
 8. Notify the user if the setup of the workspace has finished successfully and advise to source the bashrc file
 
 ## Running YuMi on RVIZ
-Depending on whether you allowed the setup to add quick commands, running YuMi on the real or fake controller will have different commands. Both commands are listed below to run the different YuMi files, but installing the quick commands is highly recommended due to ease of use.
+> Depending on whether you allowed the setup to add quick commands, running YuMi on the real or fake controller will have different commands. Both commands are listed below to run the different YuMi files, but installing the quick commands is highly recommended due to ease of use.
 
 To run YuMi in either demo mode or on the real controller, ensure that roscore is running in the background. To run roscore, run the following command in a seperate terminal:
----bash
+```bash
 roscore
----
+```
+> The command above runs the ROS core service.
 
-### Running YuMi simulation as a demo (not on the real robot)
+### Running YuMi Simulation as a Demo (not on the real robot)
 Use the following commands to run YuMi in demo mode:
 
 Using YuMi quick commands, run
----bash
+```bash
 yumi_demo
----
+```
 
 Without YuMi quick commands, run
----bash
+```bash
 roslaunch yumi_moveit_config demo.launch
----
+```
+> The commands above run the YuMi simulation in RViz.
 
-### Running YuMi simulation with real controller (on an existing YuMi)
+### Running YuMi Simulation with Real Controller (on an existing YuMi)
 > YuMi needs to be configured to accept ROS messages in order to be able to control YuMi from RViz (ROS). The instructions for setting up YuMi to accept ROS messages from RobotStudio (ABB software) can be found [here](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration").
 
 To run YuMi on the real controller, use the following commands but replace <robot_ip> with the IP address of your YuMi robot:
 > The default YuMi IP address is 192.168.125.1
 
 Using YuMi quick commands, run the following commands in separate terminals
----bash
+```bash
 yumi_server <robot_ip>
 yumi
----
+```
 
 Without YuMi quick commands, run the following commands in separate terminals
----bash
+```bash
 roslaunch yumi_support robot_interface.launch robot_ip:=<robot_ip>
 roslaunch yumi_moveit_config moveit_planning_execution.launch
----
+```
+> The commands above run the server that communicates the joint trajectories to the real controller at the predefined IP address, and run the YuMi simulation in RViz which is used to generate the joint trajectories.
 
 ## Functionality of YuMi in RViz
 > Last Updated: May 26th, 2016
 
+### Planning Groups
 YuMi can manipulated in RViz using its left arm, right arm, or both arms (simultaneous motion). Functionality for the grippers is currently being developed and will be added to RViz once they are finished. To change the current planning group, click the planning group drop down arrow (Motion Planning > Planning Request > Planning Group) and choose the desired planning group. 
 
+### Group States
 The group states of the "Calc" and "Home" poses that ABB provides with YuMi have been put into the RViz simulation. To move the robot to either of these positions, set the goal position to the desired pose (Planning Tab > Select Goal State > drop down menu), click update, and click "Plan and Execute". This will move the robot to the desired group state pose. Poses can be added by inputting new group states in the [YuMi SRDF file](https://github.com/ethz-asl/yumi/blob/master/yumi_moveit_config/config/yumi.srdf "YuMi SRDF file"). Please refer to the [ROS SRDF page](http://wiki.ros.org/srdf "ROS URDF Page") for any questions regarding how to modify the SRDF file.
 
+### Workspace
 The workspace around YuMi (table and support) is the current setup of YuMi at ETH Zurich. The workspace elements can be removed or modified from the [YuMi URDF file](https://github.com/ethz-asl/yumi/blob/master/yumi_description/urdf/yumi.urdf "YuMi URDF file"). Please refer to the [ROS URDF page](http://wiki.ros.org/urdf "ROS URDF Page") for any questions regarding how to modify the URDF file.
 
+### Resources
 To understand how to use RViz and do path planning with a manipulator, please refer to the [ROS Tutorial](http://wiki.ros.org/rviz/Tutorials "RViz ROS Tutorial")
 
-## Updating to newer version
-In order to update the YuMi finals to any newly updated code from this repo, use the following commands in a terminal window:
----bash
+## Updating to Newer Version
+In order to update the YuMi files to newly updated code from this repo, use the following commands in a terminal window:
+```bash
 cd ~/yumi_ws/src/yumi
 git checkout master
 git pull origin master
----
+```
 > The commands above change the current directory to the YuMi directory, ensure that the user is on the master branch, and gets the latest code from the master branch from the YuMi repo.
 
-You do not need to update the YuMi quick commands when updating any of the code. If you have multiple remotes for this repo, please ensure that "origin" is the repo from the "ethz-asl" remote or adjust the command accordingly.
+You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that "origin" is the repo from the "ethz-asl" remote or adjust the command accordingly.
 
 ## Questions?
-If you have any questions, please feel free to contact:
-
-Frederick Wachter
-wachterfreddy@gmail.com
+If you have any questions, please feel free to contact: Frederick Wachter - wachterfreddy@gmail.com
