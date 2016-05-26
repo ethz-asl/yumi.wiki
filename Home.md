@@ -71,6 +71,7 @@ roslaunch yumi_moveit_config moveit_planning_execution.launch
 ### Planning Groups
 YuMi can manipulated in RViz using its left arm, right arm, or both arms (simultaneous motion). Functionality for the grippers is currently being developed and will be added to RViz once they are finished. To change the current planning group, click the planning group drop down arrow (below) and choose the desired planning group. 
 > The planning group drop down arrow can be found at: Motion Planning > Planning Request > Planning Group
+
 ### Group States
 The group states of the "Calc" and "Home" poses that ABB provides with YuMi have been put into the RViz simulation. To move the robot to either of these positions, set the goal position to the desired pose (below), click update, and click "Plan and Execute". This will move the robot to the desired group state pose. Poses can be added by inputting new group states in the [YuMi SRDF file](https://github.com/ethz-asl/yumi/blob/master/yumi_moveit_config/config/yumi.srdf "YuMi SRDF file"). Please refer to the [ROS SRDF page](http://wiki.ros.org/srdf "ROS URDF Page") for any questions regarding how to modify the SRDF file.
 > The goal position can be modified at: Planning Tab > Select Goal State > click the drop down menu
