@@ -134,7 +134,7 @@ Create a folder called "ROS" in the Home folder. Copy the files located here, an
 ## Add ROS Modules to Controller
 Below are the instructions for adding the ROS modules in this YuMi repo to the robot controller's configuration. These steps are for both the real and the simulated controller for YuMi. 
 
-**_Note:_** _If you are using an existing YuMi, you will need write access in order to do the steps below. To get write access, on the Controller Tab click Request Write Access. On the FlexPendant a window will appear saying that a user is requesting right access. Click grant on the FlexPendant and your computer will not be able to do the steps laid out below._
+**_Note:_** _If you are using an existing YuMi, you will need write access in order to do the steps below. To get write access, on the Controller Tab click Request Write Access. On the FlexPendant a window will appear saying that a user is requesting right access. Click the Grant button in the pop window on the FlexPendant screen and then you will be able to do the steps below._
 
 1. Open up the Configuration Editor on the Controller tab (more information below)
 2. Click "Task" on the left panel of the Configuration Editor Screen
