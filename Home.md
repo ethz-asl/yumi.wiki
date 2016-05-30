@@ -1,4 +1,6 @@
 # Welcome to the YuMi Wiki!
+**_Please note that the files in this repo were made to work with ROS Indigo. If you are using any other version of ROS, you may run into issues._**
+
 ## Initialize & Setup Workspace
 A bash file has been made in order to full initialize and setup the YuMi workspace. Please be familiar with the contents of this file before setting up the workspace
 
