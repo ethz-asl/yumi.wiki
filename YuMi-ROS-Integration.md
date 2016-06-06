@@ -168,11 +168,11 @@ __Part 11__ - _Controller Tab > Controller Tools Group > Restart Dropdown > Rese
 
 |                 File                 |          Task          | All Tasks |
 | ------------------------------------ |:----------------------:|:---------:|
-| HOME:/ROS/ROS_motionServer.mod       |  ROS_MotionServer_Left |           |
+| HOME:/ROS/ROS_motionServer_left.mod  |  ROS_MotionServer_Left |           |
 | HOME:/ROS/ROS_motionServer_right.mod | ROS_MotionServer_Right |           |
-| HOME:/ROS/ROS_stateServer.mod        |  ROS_StateServer_Left  |           |
+| HOME:/ROS/ROS_stateServer_left.mod   |  ROS_StateServer_Left  |           |
 | HOME:/ROS/ROS_stateServer_right.mod  |  ROS_StateServer_Right |           |
-| HOME:/ROS/ROS_motion.mod             |          ROB_L         |           |
+| HOME:/ROS/ROS_motion_left.mod        |          ROB_L         |           |
 | HOME:/ROS/ROS_motion_right.mod       |          ROB_R         |           |
 | HOME:/ROS/ROS_common.sys             |                        |    Yes    |
 | HOME:/ROS/ROS_messages.sys           |                        |    Yes    |
