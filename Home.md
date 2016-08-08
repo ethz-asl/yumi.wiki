@@ -2,7 +2,7 @@
 **_Please note that the files in this repo were made to work with ROS Indigo. If you are using any other version of ROS, you may run into issues._**
 
 ## Initialize & Setup Workspace
-A bash file has been made in order to full initialize and setup the YuMi workspace. Please be familiar with the contents of this file before setting up the workspace
+A bash file has been made in order to full initialize and setup the YuMi ROS workspace. Please be familiar with the contents of this file before setting up the workspace
 
 #### _Run Workspace Setup Script_
 In order to setup the workspace, run the following commands:
@@ -35,18 +35,19 @@ roscore
 > The command above runs the ROS core service.
 
 #### _Running YuMi Simulation as a Demo (not on the real robot)_
-Use the following commands to run YuMi in demo mode:
+Use the following commands to run YuMi in demo mode with two grippers and displaying YuMi in RViz
+> For more information on running YuMi quick commands, please refer to the YuMi Quick Commands Wiki page
 
 Using YuMi quick commands, run
 ```bash
-yumi_demo
+yumi_demo rviz two_grippers
 ```
 
 Without YuMi quick commands, run
 ```bash
-roslaunch yumi_moveit_config demo.launch
+roslaunch yumi_moveit_config demo.launch rviz:=true two_grippers:=true
 ```
-> The commands above run the YuMi simulation in RViz.
+> The commands above run  a simulated YuMi with two grippers and displaying YuMi in RViz.
 
 #### _Running YuMi Simulation with Real Controller (existing YuMi)_
 > YuMi needs to be configured to accept ROS messages in order to be able to control YuMi from RViz (ROS). The instructions for setting up YuMi to accept ROS messages from RobotStudio (ABB software) can be found [here](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration").
@@ -56,26 +57,26 @@ To run YuMi on the real controller, use the following commands but replace <robo
 
 Using YuMi quick commands, run the following commands in separate terminals
 ```bash
-yumi_server <robot_ip>
-yumi
+yumi_server
+yumi rviz two_grippers
 ```
 
 Without YuMi quick commands, run the following commands in separate terminals
 ```bash
-roslaunch yumi_support robot_interface.launch robot_ip:=<robot_ip>
-roslaunch yumi_moveit_config moveit_planning_execution.launch
+roslaunch yumi_support robot_interface.launch
+roslaunch yumi_moveit_config moveit_planning_execution.launch rviz:=true two_grippers:=true
 ```
-> The commands above run the server that communicates the joint trajectories to the real controller at the predefined IP address, and run the YuMi simulation in RViz which is used to generate the joint trajectories.
+> The commands above run the server that communicates the joint trajectories to the real controller at the default IP address (mentioned above), and runs communicates with an existing YuMi with two grippers, displaying its current state in RViz
 
 ## Functionality of YuMi in RViz
-> Last Updated: May 26th, 2016
+> Last Updated: August 8th, 2016
 
 #### _Planning Groups_
 YuMi can manipulated in RViz using its left arm, right arm, or both arms (simultaneous motion). Functionality for the grippers is currently being developed and will be added to RViz once they are finished. To change the current planning group, click the planning group drop down arrow (location below) and choose the desired planning group. 
 > Motion Planning > Planning Request > Planning Group
 
 #### _Group States_
-The group states of the "Calc" and "Home" poses that ABB provides with YuMi have been put into the RViz simulation. To move the robot to either of these positions, set the goal position to the desired pose (location below), click update, and click "Plan and Execute". This will move the robot to the desired group state pose. Poses can be added by inputting new group states in the [YuMi SRDF file](https://github.com/ethz-asl/yumi/blob/master/yumi_moveit_config/config/yumi.srdf "YuMi SRDF file"). Please refer to the [ROS SRDF page](http://wiki.ros.org/srdf "ROS URDF Page") for any questions regarding how to modify the SRDF file.
+The group states of the "Calc", "Home", and "Ready" poses that ABB provides with YuMi and the YuMi Windows 10 app have been put into the RViz simulation. To move the robot to either of these positions, set the goal position to the desired pose (location below), click update, and click "Plan and Execute". This will move the robot to the desired group state pose. Poses can be added by inputting new group states in the [YuMi SRDF file](https://github.com/ethz-asl/yumi/blob/master/yumi_moveit_config/config/yumi.srdf "YuMi SRDF file"). Please refer to the [ROS SRDF page](http://wiki.ros.org/srdf "ROS URDF Page") for any questions regarding how to modify the SRDF file.
 > Planning Tab > Select Goal State > click the drop down menu
 
 #### _Workspace_
