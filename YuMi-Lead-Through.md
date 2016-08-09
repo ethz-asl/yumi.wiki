@@ -72,7 +72,7 @@ This program will wait for an argument from the user, determine if the provided 
 |      close right      |            Indicate that the right gripper should be set to the closed position            |
 |       open left       |              Indicate that the left gripper should be set to the open position             |
 |       open right      |             Indicate that the right gripper should be set to the open position             |
-|         finish        |      Notify the program that the last point has been stored and to write data to file      |
+|         finish        |                   Notify the program that the last point has been stored                   |
 |      show points      |              Show all stored point names with lined up synchronized movements              |
 |    delete previous    |                    Delete the previous stored position/gripper movement                    |
 |  delete previous left |                     Delete the previously stored point for the left arm                    |
@@ -144,7 +144,7 @@ _Description for cfx: if cfx = ABCD_
 * D represents the compatability bit, particulary used for linear movements
   * This value is not used and is always set to (0)
 
-_External axis configuration:_ [arm_angle]
+_External axis configuration:_ [arm_angle, 9E+09, 9E+09, 9E+09, 9E+09, 9E+09]
 
 #### _Simple YuMi Module Example_
 
