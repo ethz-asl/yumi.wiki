@@ -183,7 +183,9 @@ _ROS units:_ meters and radians
 
 _ABB robtarget convention:_ 
 
-robtarget_name := \[[position.x,position.y,position.z],[orientation.w,orientation.x,orientation.y,orientation.z],[cf1,cf4,cf6,cfx],[eax1,eax2,eax3,eax4,eax5,eax6]\]
+```
+robtarget_name := [[position.x,position.y,position.z],[orientation.w,orientation.x,orientation.y,orientation.z],[cf1,cf4,cf6,cfx],[eax1,eax2,eax3,eax4,eax5,eax6]]
+```
 * cf1 represents the configuration data for axis 1
 * cf4 represents the configuration data for axis 4
 * cf6 represents the configuration data for axis 6
