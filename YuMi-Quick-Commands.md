@@ -2,13 +2,13 @@
 
 The purpose of the YuMi quick commands is to make it easier to execute the neccessary files to bring YuMi into ROS either strictly in simulation or through communication with the controller of an existing YuMi. 
 
-#### _YuMi Quick Commands Simple Description_
+## YuMi Quick Commands Simple Description
 
 The YuMi quick commands consist of three command line inputs: yumi_demo, yumi, and yumi_server. The **yumi_demo** command brings a strictly simulated YuMi into ROS. The **yumi_server** and **yumi** commands both are used for interfacing with an existing YuMi. These files load the YuMi model into ROS and communicate with the controller to send motion commands and receive the robot state respectively. 
 
 As described below, the operations performed by **yumi_server** and **yumi** can all be done just through the **yumi** command with the correct additional parameters, but this is not suggested since a more straight forward approach is to first ensure that the motion and state servers on ROS are communicating with the existing YuMi before loading YuMi into ROS.
 
-#### _List of YuMi Quick Commands_
+## List of YuMi Quick Commands
 
 Below is a list of the YuMi quick commands along with a short description. All of these commands have additional parameters that added to perform different operations like loading two grippers when loading YuMi into ROS.
 
@@ -35,9 +35,9 @@ yumi
 rosrun yumi_moveit_config moveit_planning_execution.launch
 ```
 
-#### _List of Additional Parameters for YuMi Quick Commands_
+## List of Additional Parameters for YuMi Quick Commands
 
-**Simulated YuMi**
+#### _Simulated YuMi_
 
 Running the **yumi_demo** command by default will load a simulated YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. Two additional parameters, **rviz** and **two_grippers**, can be executed along with **yumi_demo** to load YuMi into RViz and to put grippers on each arm of YuMi when loading YuMi into ROS. The additional parameters can be seen below with a short description along with examples of how to execute them.
 
@@ -71,7 +71,7 @@ yumi_demo rviz two_grippers
 ```
 > Please note that the order of the parameters does not matter
 
-**Existing YuMi: State and Motion Servers**
+#### _Existing YuMi: State and Motion Servers_
 
 Running the **yumi_server** command by default will initialize the state and motion servers in ROS that are used to communicate with the existing YuMi in order to send motion commands and receive the joint state of the robot. By default, this command will also assume that YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm (see the section below for more information) and will assume that the existing YuMi has its default IP address. Three additional parameters, **two_grippers**, **state_server_only** and an IP address, can be executed along with **yumi_server** to assume that YuMi will be loaded into ROS with two grippers, to only execute the state servers and not the motion servers, and assume YuMi has a different IP address than the default IP. The additional parameters can be seen below with a short description along with examples of how to execute them.
 
@@ -113,7 +113,7 @@ yumi_server two_grippers state_servers_only 192.168.1.1
 ```
 > Please note that the order of the parameters does not matter
 
-**Existing YuMi: Loading YuMi into ROS**
+#### _Existing YuMi: Loading YuMi into ROS_
 
 Running the **yumi** command by default will load YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. By default, this command will also assume that the state/motion servers are already running. Five additional parameters, **rviz**, **two_grippers**, **robot_interface**, **state_servers_only**, and an IP address, can be executed along with **yumi** to load YuMi into RViz, put grippers on each arm of YuMi when loading YuMi into ROS, and load the state/motion servers at the same time along with the state servers additional parameters (**state_servers_only** and IP address). The additional parameters can be seen below with a short description along with examples of how to execute them.
 
