@@ -37,9 +37,11 @@ yumi_demo rviz two_grippers
 In order to start the YuMi lead through script, run the following command:
 
 ```bash
-rosrun yumi_scripts $file_name <right/left/both> (opt: debug)
+yumi_lead $file_name <right/left/both> (opt: debug)
 ```
-> The $ symbol indicates that the shown variable name should be replaced by a name (in this case the desired save file name), and the <> symbols indicate that the user should choose one of the options listed within the angle brackets. 
+> The $ symbol indicates that the shown variable name should be replaced by a name (in this case the desired save file name), and the <> symbols indicate that the user should choose one of the options listed within the angle brackets.
+
+> **yumi_lead** is a YuMi quick command, for more information on how to use the command, please refer to the  [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
 > The workspace must have been built and sourced before running this command. For information on how to set up the YuMi workspace, please refer to the [home page](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page"). 
 
