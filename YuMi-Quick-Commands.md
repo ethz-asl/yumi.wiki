@@ -49,6 +49,13 @@ rosrun yumi_scripts moveit_interface
 
 ## List of Additional Parameters for YuMi Quick Commands
 
+Please note that if YuMi quick commands have not been added when creating the YuMi workspace as described on the [wiki home page](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page"), then additional parameters cannot be added in the same way as they are shown below. If YuMi quick commands are not being used, if the user would like to load a simulated YuMi into ROS, visualize YuMi in RViz, and load YuMi with two grippers, then below the YuMi quick command and the non YuMi quick command versions are shown. The same conversion works with all other additional parameters for the **yumi_demo**, **yumi_server**, and **yumi** commands but not for the **yumi_lead** and **yumi_moveit** commands.
+
+```bash
+yumi_demo rviz two_grippers
+rosrun yumi_moveit_config demo.launch rviz:=true two_grippers:=true
+```
+
 #### _Loading a Simulated YuMi into ROS_
 
 Executing the **yumi_demo** command in a terminal window by default will load a simulated YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. Two additional parameters, **rviz** and **two_grippers**, can be executed along with **yumi_demo** to load YuMi into RViz and to put grippers on each arm of YuMi when loading YuMi into ROS. The additional parameters can be seen below with a short description along with examples of how to execute them.
