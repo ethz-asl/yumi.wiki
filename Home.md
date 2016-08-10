@@ -36,14 +36,14 @@ roscore
 
 #### _Running YuMi Simulation as a Demo (not on the real robot)_
 Use the following commands to run YuMi in demo mode with two grippers and displaying YuMi in RViz
-> For more information on running YuMi quick commands, please refer to the YuMi Quick Commands Wiki page
 
-Using YuMi quick commands, run
+Using YuMi quick commands, run:
 ```bash
 yumi_demo rviz two_grippers
 ```
+> For more information on YuMi quick commands, please take a look at the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page")
 
-Without YuMi quick commands, run
+Without YuMi quick commands, run:
 ```bash
 roslaunch yumi_moveit_config demo.launch rviz:=true two_grippers:=true
 ```
@@ -55,13 +55,14 @@ roslaunch yumi_moveit_config demo.launch rviz:=true two_grippers:=true
 To run YuMi on the real controller, use the following commands but replace <robot_ip> with the IP address of your YuMi robot:
 > The default YuMi IP address is 192.168.125.1
 
-Using YuMi quick commands, run the following commands in separate terminals
+Using YuMi quick commands, run the following commands in separate terminals:
 ```bash
 yumi_server
 yumi rviz two_grippers
 ```
+> For more information on YuMi quick commands, please take a look at the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page")
 
-Without YuMi quick commands, run the following commands in separate terminals
+Without YuMi quick commands, run the following commands in separate terminals:
 ```bash
 roslaunch yumi_support robot_interface.launch
 roslaunch yumi_moveit_config moveit_planning_execution.launch rviz:=true two_grippers:=true
@@ -94,7 +95,7 @@ git pull origin master
 ```
 > The commands above change the current directory to the YuMi directory, ensure that the user is on the master branch, and gets the latest code from the master branch from the YuMi repo.
 
-You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that "origin" is the repo from the "ethz-asl" remote or adjust the command accordingly.
+You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that *origin* is the repo from the "ethz-asl" remote or adjust the command accordingly.
 
 ## Questions?
 If you have any questions, please feel free to contact: 
