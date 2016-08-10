@@ -17,6 +17,8 @@ Below is a list of the YuMi quick commands along with a short description. All o
 |  yumi_demo  |                         Load a simulated YuMi into ROS                        |
 | yumi_server | Run the motion and state servers used to communicate with the YuMi controller |
 |     yumi    |       Load a real YuMi into ROS using feedback from the YuMi controller       |
+|  yumi_lead  | Run the [YuMi lead through script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/lead_through.cpp "YuMi Lead Through Script") for generating RAPID modules                |
+| yumi_moveit | Run the [YuMi Moveit! interface](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/moveit_interface.cpp "YuMi Moveit! Interface") for interfacing MoveIt! capabilities with YuMi       |
 
 Below shows the command line equivalents of running the YuMi quick commands. Please not that the additional parameters shown in the next section cannot be used the same way as they are used when executing with YuMi quick commands. For more information, please look at the **_List of Additional Parameters for YuMi Quick Commands_** section.
 
@@ -35,11 +37,21 @@ yumi
 rosrun yumi_moveit_config moveit_planning_execution.launch
 ```
 
+```bash
+yumi_lead
+rosrun yumi_scripts lead_through
+```
+
+```bash
+yumi_moveit
+rosrun yumi_scripts moveit_interface
+```
+
 ## List of Additional Parameters for YuMi Quick Commands
 
-#### _Simulated YuMi_
+#### _Loading a Simulated YuMi into ROS_
 
-Running the **yumi_demo** command by default will load a simulated YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. Two additional parameters, **rviz** and **two_grippers**, can be executed along with **yumi_demo** to load YuMi into RViz and to put grippers on each arm of YuMi when loading YuMi into ROS. The additional parameters can be seen below with a short description along with examples of how to execute them.
+Executing the **yumi_demo** command in a terminal window by default will load a simulated YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. Two additional parameters, **rviz** and **two_grippers**, can be executed along with **yumi_demo** to load YuMi into RViz and to put grippers on each arm of YuMi when loading YuMi into ROS. The additional parameters can be seen below with a short description along with examples of how to execute them.
 
 |   Parameter  |                         Description                        |
 |:------------:|:----------------------------------------------------------:|
@@ -71,9 +83,9 @@ yumi_demo rviz two_grippers
 ```
 > Please note that the order of the parameters does not matter
 
-#### _Existing YuMi: State and Motion Servers_
+#### _Executing State and Motion Servers for an Existing YuMi_
 
-Running the **yumi_server** command by default will initialize the state and motion servers in ROS that are used to communicate with the existing YuMi in order to send motion commands and receive the joint state of the robot. By default, this command will also assume that YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm (see the section below for more information) and will assume that the existing YuMi has its default IP address. Three additional parameters, **two_grippers**, **state_server_only** and an IP address, can be executed along with **yumi_server** to assume that YuMi will be loaded into ROS with two grippers, to only execute the state servers and not the motion servers, and assume YuMi has a different IP address than the default IP. The additional parameters can be seen below with a short description along with examples of how to execute them.
+Executing the **yumi_server** command in a terminal window by default will initialize the state and motion servers in ROS that are used to communicate with the existing YuMi in order to send motion commands and receive the joint state of the robot. By default, this command will also assume that YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm (see the section below for more information) and will assume that the existing YuMi has its default IP address. Three additional parameters, **two_grippers**, **state_server_only** and an IP address, can be executed along with **yumi_server** to assume that YuMi will be loaded into ROS with two grippers, to only execute the state servers and not the motion servers, and assume YuMi has a different IP address than the default IP. The additional parameters can be seen below with a short description along with examples of how to execute them.
 
 |      Parameter     |                            Description                           |
 |:------------------:|:----------------------------------------------------------------:|
@@ -113,9 +125,9 @@ yumi_server two_grippers state_servers_only 192.168.1.1
 ```
 > Please note that the order of the parameters does not matter
 
-#### _Existing YuMi: Loading YuMi into ROS_
+#### _Loading an Existing YuMi into ROS_
 
-Running the **yumi** command by default will load YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. By default, this command will also assume that the state/motion servers are already running. Five additional parameters, **rviz**, **two_grippers**, **robot_interface**, **state_servers_only**, and an IP address, can be executed along with **yumi** to load YuMi into RViz, put grippers on each arm of YuMi when loading YuMi into ROS, and load the state/motion servers at the same time along with the state servers additional parameters (**state_servers_only** and IP address). The additional parameters can be seen below with a short description along with examples of how to execute them.
+Executing the **yumi** command in a terminal window by default will load YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. By default, this command will also assume that the state/motion servers are already running. Five additional parameters, **rviz**, **two_grippers**, **robot_interface**, **state_servers_only**, and an IP address, can be executed along with **yumi** to load YuMi into RViz, put grippers on each arm of YuMi when loading YuMi into ROS, and load the state/motion servers at the same time along with the state servers additional parameters (**state_servers_only** and IP address). The additional parameters can be seen below with a short description along with examples of how to execute them.
 
 |      Parameter     |                            Description                           |
 |:------------------:|:----------------------------------------------------------------:|
@@ -171,3 +183,39 @@ If the user would like to run all addition parameters:
 yumi rviz two_grippers robot_interface state_servers_only 192.168.1.1
 ```
 > Please note that the order of the parameters does not matter
+
+#### _Generating YuMi RAPID Modules_
+
+Executing the **yumi_lead** command in a terminal window will run the script that is used to generate RAPID modules based on stored positions of YuMi. Two additional parameters are required, $file_name and <left/right/both>, which will be the file name used for the generated RAPID module and indicating which arm on YuMi that the positions are being stored for respectively. An addition parameter is optional, **debug**, which will run the program in debug mode from the data. If the **debug** command is not added at program execution, it can be added while the program is running. For more information on the lead through script, please take a look at the [YuMi lead through wiki page](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "YuMi Lead Through Wiki Page"). The additional parameters can be seen below with a short description along with examples of how to execute them.
+
+|       Parameter      |                                Description                                 |
+|:--------------------:|:--------------------------------------------------------------------------:|
+|      $file_name*     |               Name of the RAPID module that will be generated              |
+| \<left/right/both\>* |               The arm(s) that positions are being stored for               |
+|         debug        | Run the program in debug mode displaying the program background operations |
+\* Required parameters
+
+Order of parameters:
+
+```bash
+yumi_lead $file_name <left/right/both> debug
+```
+> The $ symbol indicates that the shown variable name should be replaced by a name (in this case the desired save file name), and the <> symbols indicate that the user should choose one of the options listed within the angle brackets.
+
+If the user would like to save the RAPID module as test_file and save positions for the left arm
+
+```bash
+yumi_lead test_file left
+```
+> Note: Do not add a file extension to the file name. This is automatically added during program execution
+
+If the user would like to use the same file name but for both arms, and start the program in debug mode:
+
+```bash
+yumi_lead test_file both debug
+```
+> Please note that the order of the parameters **does** matter
+
+#### _Running Interface Between YuMi and MoveIt!_
+
+Executing the **yumi_moveit** command in a terminal window will run the script that interfaces YuMi with the MoveIt! library and the RAPID module translator functions. There are no additional parameters for this command.
