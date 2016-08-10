@@ -4,7 +4,7 @@ The purpose of the [YuMi lead through script](https://github.com/ethz-asl/yumi/b
 
 ## Before Running the Script
 
-Before running the script, ensure that the gripper attached to YuMi have been calibrated using the TeachPendant (show below) and if you are storing points from an existing YuMi instead of just a simulated YuMi, ensure that lead through has been enable for each arm (shown below). If you are running an existing YuMi, please ensure you are using the correct YuMi quick commands to load YuMi in ROS (shown below).
+Before running the script, ensure that the grippers attached to YuMi have been calibrated using the TeachPendant (show below) and if you are storing points from an existing YuMi instead of just a simulated YuMi, ensure that lead through has been enable for each arm (shown below). If you are running an existing YuMi, please ensure you are using the correct YuMi quick commands to load YuMi in ROS (shown below).
 > For more information on YuMi quick commands, please take a look at the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page")
 
 #### _Calibrating Grippers_
