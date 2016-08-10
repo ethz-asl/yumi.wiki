@@ -41,10 +41,10 @@ rosrun yumi_moveit_config moveit_planning_execution.launch
 
 Running the **yumi_demo** command by default will load a simulated YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. Two additional parameters, **rviz** and **two_grippers**, can be executed along with **yumi_demo** to load YuMi into RViz and to put grippers on each arm of YuMi when loading YuMi into ROS. The additional parameters can be seen below with a short description along with examples of how to execute them.
 
-|   Parameter  |                                 Description                                |
-|:------------:|:--------------------------------------------------------------------------:|
-|     rviz     | Load RViz at execution in order to show the simulated YuMi in a simulation |
-| two_grippers |           Load YuMi into ROS with a gripper attached to each arm           |
+|   Parameter  |                         Description                        |
+|:------------:|:----------------------------------------------------------:|
+|     rviz     | Load RViz at execution in order to show the simulated YuMi |
+| two_grippers |   Load YuMi into ROS with a gripper attached to each arm   |
 
 If the user would like to load a simulated YuMi into ROS with default parameters as described above:
 
@@ -117,13 +117,13 @@ yumi_server two_grippers state_servers_only 192.168.1.1
 
 Running the **yumi** command by default will load YuMi into ROS without loading YuMi into RViz (visualizer) and YuMi will be loaded into ROS with a VI sensor attached to the left arm and a gripper attached to the right arm. By default, this command will also assume that the state/motion servers are already running. Five additional parameters, **rviz**, **two_grippers**, **robot_interface**, **state_servers_only**, and an IP address, can be executed along with **yumi** to load YuMi into RViz, put grippers on each arm of YuMi when loading YuMi into ROS, and load the state/motion servers at the same time along with the state servers additional parameters (**state_servers_only** and IP address). The additional parameters can be seen below with a short description along with examples of how to execute them.
 
-|      Parameter     |                                 Description                                |
-|:------------------:|:--------------------------------------------------------------------------:|
-|         rviz       | Load RViz at execution in order to show the simulated YuMi in a simulation |
-|     two_grippers   |           Load YuMi into ROS with a gripper attached to each arm           |
-|   robot_interface  |               Run the YuMi state/motion servers concurrently               |
-| state_servers_only |      Only execute the state servers and not the motion servers in ROS      |
-|     IP Address     |       Change the assumed IP address of YuMi (default: 192.168.125.1)       |
+|      Parameter     |                            Description                           |
+|:------------------:|:----------------------------------------------------------------:|
+|         rviz       |           Load RViz at execution in order to show YuMi           |
+|     two_grippers   |      Load YuMi into ROS with a gripper attached to each arm      |
+|   robot_interface  |          Run the YuMi state/motion servers concurrently          |
+| state_servers_only | Only execute the state servers and not the motion servers in ROS |
+|     IP Address     |  Change the assumed IP address of YuMi (default: 192.168.125.1)  |
 
 > Please note that the **state_servers_only** and the IP address will not have an effect to the program execution is supplied as additional parameters without supplying **robot_interface** as well since there parameters are only used to adjust the execution of the robot interface node (this node executed the state/motion servers). For that reason, if these commands are supplied without the robot interface commands, then the program will return an error and will not load YuMi into ROS. Also, if the command **two_grippers** is supplied with **robot_interface**, then the state/motion servers will assume YuMi is being loaded into ROS with two grippers.
 
