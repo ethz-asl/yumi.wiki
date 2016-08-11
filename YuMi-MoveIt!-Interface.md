@@ -46,6 +46,24 @@ This program will wait for an argument from the user, determine if the provided 
 
 > Note: Normal terminal commands do not work in this program other than clear. Previous commands can not be retrieved by pushing the up arrow on the keyboard and so forth.
 
+#### _Examples in Using the Script_
+
+If the user would like to load a module called _test\_module\_left.mod_ for the left arm and execute the trajectory, then the following commands should be executed:
+
+```bash
+module left test_module_left
+run left
+```
+
+If the user would like to load modules with the names of _test\_module\_left.mod_ and _test\_module\_right.mod_ for the left and right arm respectively, run these modules through the planner without executing, and save the planner data structure as _test\_module.bag_, then the following commands should be executed:
+
+```bash
+module both test_module_left test_module_right
+run both dont_execute
+rosbag save test_module
+```
+> If an error occurs while the planner data structure is being created, then the last command **rosbag save test_module** will not be allowed to be executed since only planner data structures that have been constructed properly can be saved.
+
 #### _Recognized Argument List with Simple Descriptions_
 
 |    Command    |                                    Description                                   |
@@ -68,7 +86,7 @@ Please note for the additional arguments below that the $ symbol indicates that 
 
 There are two sets of additional arguments that need to be passed along with **module** from the terminal window. The first set of commands specifies which arm the supplied RAPID module name is meant for. The second set of commands specifies that RAPID module names for both arms will be supplied, first the left arm RAPID module name then the right arm RAPID module name. 
 
-The RAPID module name should not include file extensions (ex: *.mod) and they should be located in the [modules folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/modules "Modules Folder") from the yumi_scripts package in the YuMi workspace. When the **run** command is executed, the program will search for the RAPID module supplied for the arm(s) and translate them into a data structure that will be run through the planning and execution pipeline. After the command is run, the module(s) will be checked to ensure that they exist otherwise an error will occur and the module name will not be stored.
+The RAPID module name should not include file extensions (ex: .mod) and they should be located in the [modules folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/modules "Modules Folder") from the yumi_scripts package in the YuMi workspace. When the **run** command is executed, the program will search for the RAPID module supplied for the arm(s) and translate them into a data structure that will be run through the planning and execution pipeline. After the command is run, the module(s) will be checked to ensure that they exist otherwise an error will occur and the module name will not be stored.
 
 ```bash
 module <left/right> $module_name
@@ -79,7 +97,7 @@ module both $left_module_name $right_module_name
 
 There is one set of additional arguments that need to be passed along with **rosbag** from the terminal window. The first argument indicates if the user would like to run a rosbag file that has been saved previously from the [YuMi MoveIt! interface script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/main_script.cpp "YuMi MoveIt! Interface Script"), or save the planning data structure that has recently been generated from the planning and execution pipeline.
 
-The rosbag file name should not include file extensions (ex: *.bag) and it should be located in the [bags folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/bags "Bags Folder") from the yumi_scripts package in the YuMi workspace. A planning data structure cannot be saved unless the last execution of the **run** command was successful with no errors. To check if the last run was successful, run the **state** command and a line will be displayed saying, "Planner ready to be saved: <yes/no>" indicating the previous planning structure is ready to be saved.
+The rosbag file name should not include file extensions (ex: .bag) and it should be located in the [bags folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/bags "Bags Folder") from the yumi_scripts package in the YuMi workspace. A planning data structure cannot be saved unless the last execution of the **run** command was successful with no errors. To check if the last run was successful, run the **state** command and a line will be displayed saying, "Planner ready to be saved: <yes/no>" indicating the previous planning structure is ready to be saved.
 
 ```bash
 rosbag <run/save> $file_name
