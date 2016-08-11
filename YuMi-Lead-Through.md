@@ -63,6 +63,22 @@ This program will wait for an argument from the user, determine if the provided 
 
 > Note: Normal terminal commands do not work in this program other than **clear**. Previous commands can not be retrieved by pushing the up arrow on the keyboard and so forth.
 
+#### _Using the Script for an Existing YuMi_
+
+If the user is interfacing with an existing YuMi, then move the arm(s) of YuMi manually (ensure the proper steps described in the **_Before Running the Script_** have been completed) to a position and that is desired to be stored. Once YuMi is at this position, execute one of the **store** commands depending on the which arm was supplied at the script execution and desired position to be stored (for more information on which **store** command to use, please continue reading below). This will save the position of the arm(s) depending on what parameter was supplied at the script execution. Continue this until all desired positions have been stored.
+
+If the user would like to delete any previous points, then one of the **delete previous** commands can be used to accomplish this. For more information on which **delete previous** command to use, please continue reading below).
+
+Once all points have been stored, execute the **finish** command and the program will build a RAPID module and save it in the [modules folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/modules "Modules Folder") in the yumi_scripts package of the YuMi workspace on your computer with the user name supplied at the script execution.
+
+#### _Using the Script for a Simulated YuMi_
+
+If the user is not using a real YuMi and only a simulated one in ROS, then be sure to load RViz at program execution in order to be able to manually manipulate the arms to desired positions. Once the simulated YuMi is at a desired position, execute one of the **store** commands depending on the which arm was supplied at the script execution and desired position to be stored (for more information on which **store** command to use, please continue reading below). This will save the position of the arm(s) depending on what parameter was supplied at the script execution. Continue this until all desired positions have been stored.
+
+If the user would like to delete any previous points, then one of the **delete previous** commands can be used to accomplish this. For more information on which **delete previous** command to use, please continue reading below).
+
+Once all points have been stored, execute the **finish** command and the program will build a RAPID module and save it in the [modules folder](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/modules "Modules Folder") in the yumi_scripts package of the YuMi workspace on your computer with the user name supplied at the script execution.
+
 #### _Recognized Argument List with Simple Descriptions_
 
 |        Command        |                                         Description                                        |
@@ -95,7 +111,7 @@ _For the commands **left only** and **right only**:_
 
 _For the commands **close left**, **close right**, **open left**, and **open right**:_
 * These commands will add to the RAPID module a command to indicate that the gripper should close/open. The previous pose stored will be assumed to be the position of the gripper when the gripper is closing/opening.
-* The commands will not close or open the grippers on the real robot since this program requires that only the state servers are to be executed (described in the above section titled **_Before Running the Script_**) not allowing for motion commands to be sent to YuMi. To close the grippers using the TeachPendant, please refer to the **_Moving the Gripper(s) Using the TeachPendant_** section below.
+* The commands will not close or open the grippers on the real robot since this program requires that only the state servers are to be executed (described in the above section titled **_Before Running the Script_**) preventing motion commands from being sent to YuMi. To close the grippers using the TeachPendant, please refer to the **_Moving the Gripper(s) Using the TeachPendant_** section below.
 * If a gripper is not attached to the arm which the command is intended for (ex: close left is meant to close the left gripper), than an error will displayed to the user stating that a gripper is not attached to the arm that the command is intended for.
 
 > The program determines if a gripper is attached to either arm by looking at the last active joint in the left_arm and right_arm move group and checks if the first seven letters of the last active joint name is "gripper". If it is gripper, then a gripper is assumed to be on the respective arm. To remove one or both grippers, change the optional parameters when loading YuMi as described on the [YuMi quick commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Description").
