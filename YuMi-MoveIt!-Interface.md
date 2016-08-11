@@ -109,8 +109,18 @@ There are two sets of additional arguments that need to be passed along with **e
 
 If the provided end effector is not spelled correctly or cannot be an end effector, then the user will be notified with an error and the program will wait for the next command by the user.
 
-According to the current layout of the SRDF's, the list of possible end effectors for arms with a gripper can one of the following (left arm is shown, for the right arm replace "l" with "r"): yumi_link_1_l, yumi_link_2_l, yumi_link_3_l, yumi_link_4_l, yumi_link_5_l, yumi_link_6_l, yumi_link_7_l, and gripper_l_tcp. For arms without a gripper, the possible end effectors are (left arm is shown, for the right arm replace "l" with "r"): yumi_link_1_l, yumi_link_2_l, yumi_link_3_l, yumi_link_4_l, yumi_link_5_l, yumi_link_6_l, and yumi_link_7_l.
+According to the current layout of the SRDF's, the list of possible end effectors either arm is shown in the list below.
 > According to: 2016-08-10
+
+_List of possible end effectors_: (for the right arm, replace "l" with "r")
+* yumi_link_1_l
+* yumi_link_2_l
+* yumi_link_3_l
+* yumi_link_4_l
+* yumi_link_5_l
+* yumi_link_6_l
+* yumi_link_7_l
+* gripper_l_tcp (only for arms with a gripper attached)
 
 ```bash
 end_effector <left/right> $end_effector_name
