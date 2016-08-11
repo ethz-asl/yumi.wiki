@@ -9,11 +9,11 @@ Before running the script, ensure that the grippers attached to YuMi have been c
 
 #### _Calibrating Grippers_
 
-To calibrate the gripper, click the menu drop down button on the TeachPendant which is located on the top left of the screen. Press the button labeled _Smart Gripper_ and push the button for either the left or right gripper (these buttons are the two right most buttons on the screen). Move the current gripper to the close position by using the _-_ button on the TeachPendant or manually. Once the current gripper is close, press the _Calibrate_ button. Go back to the previous screen and press the button for the other gripper. Perform the same operation for this gripper, and then go ahead and press the _Calibrate_ button when the gripper is fully closed. Both grippers are now calibrated.
+To calibrate the gripper, click the menu drop down button on the TeachPendant which is located on the top left of the screen. Press the button labeled _Smart Gripper_ and push the button for either the left or right hand (these buttons are the two right most buttons on the screen). Move the current gripper to the closed position by using the _Jog -_ button on the TeachPendant or manually. Once the current gripper is closed, press the _Calibrate_ button on the left panel. Go back to the previous screen by clicking _close_ on the bottom right and press the button for the other hand. Perform the same operation for this gripper, and then go ahead and press the _Calibrate_ button when the gripper is fully closed. Both grippers are now calibrated.
 
 #### _Enabling Lead Through for Both Arms_
 
-On the TeachPendant, click the menu drop down button on the top left of the screen. Press the button labeled _Jogging_. Near the bottom right of the screen, a button should appear labeled _Enable Lead Through_. Press this button, then switch the current mechanical unit to the other arm and press _Enable Lead Through_ again. Both arms can now be move manually.
+On the TeachPendant, click the menu drop down button on the top left of the screen. Press the button labelled _Jogging_. Near the bottom right of the screen, a button should appear labelled _Enable Lead Through_. Press this button, then switch the current mechanical unit to the other arm and press _Enable Lead Through_ again. Both arms can now be move manually.
 
 #### _YuMi Quick Commands for loading an Existing or Strictly Simulated YuMi into ROS_
 
@@ -122,9 +122,11 @@ _For the commands **delete previous**, **delete previous left**, **delete previo
 
 #### _Moving the Gripper(s) Using the TeachPendant_
 
-The grippers can be jogged using the TeachPendant. In order to do this, on the TeachPendant click the drop down menu bottom on the top left of the screen, and click the button called _Smart Gripper_. Three buttons will appear, click the gripper for the desired arm (left or right gripper, these are the two buttons on the right most side of the screen). 
+The grippers can be jogged using the TeachPendant. In order to do this, on the TeachPendant click the drop down menu bottom on the top left of the screen, and click the button called _Smart Gripper_. Three buttons will appear, click the gripper for the desired arm (left or right hand, these are the two buttons on the right most side of the screen). 
 
-The gripper can then either be jogged using the _+_ and _-_ buttons, or using the _Grip To_ and _Move To_ button. For closing the grippers, it is suggested to user the _Grip To_ button (Gripper force can also modified on the left panel of the screen) and grip to the 0 position (if gripping an object, the gripper will stop closing once it is holding on to the object with the previously set force). When opening the grippers, it is suggested to user the _Move To_ button and to move the grippers to 24mm apart (this is set in the dialog box to the right of the _Move To_ button).
+The gripper can then be jogged using either the _Jog +_ and _Job -_ buttons to open and close the gripper respectively, or using the _Grip To_ and _Move To_ button. For closing the grippers, it is suggested to user the _Grip To_ button (Gripper force can also modified on the left panel of the screen) and grip to the 0 position (if gripping an object, the gripper will stop closing once it is holding on to the object with the previously set force). When opening the grippers, it is suggested to user the _Move To_ button and to move the grippers to 24mm apart (this is set in the dialog box to the right of the _Move To_ button).
+
+> 24mm is the convention used for an open gripper, the max is 25mm. 24mm is used to ensure that the gripper doesn't job too far outwards causing an error on YuMi.
 
 ## RAPID Module Generation
 
