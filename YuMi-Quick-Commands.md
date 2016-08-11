@@ -1,12 +1,12 @@
 # YuMi Quick Commands Description
 
-The purpose of the YuMi quick commands is to make it easier to execute the neccessary files to bring YuMi into ROS either strictly in simulation or through communication with the controller of an existing YuMi. 
+The purpose of the YuMi quick commands is to make it easier to execute the neccessary files to bring YuMi into ROS either strictly in simulation or through communication with the controller of an existing YuMi. The YuMi quick commands only work if they were added when setting up the YuMi workspace as shown on the [home wiki page](https://github.com/ethz-asl/yumi/wiki "Home Wiki Page").
 
 ## YuMi Quick Commands Simple Description
 
-The YuMi quick commands consist of three command line inputs: yumi_demo, yumi, and yumi_server. The **yumi_demo** command brings a strictly simulated YuMi into ROS. The **yumi_server** and **yumi** commands both are used for interfacing with an existing YuMi. These files load the YuMi model into ROS and communicate with the controller to send motion commands and receive the robot state respectively. 
+The YuMi quick commands consist of three command line inputs: **yumi_demo**, **yumi_server**, **yumi**, **yumi_lead**, and **yumi_moveit**. The **yumi_demo** command brings a strictly simulated YuMi into ROS. The **yumi_server** and **yumi** commands both are used for interfacing with an existing YuMi. These files load the YuMi model into ROS and communicate with the controller to send motion commands and receive the robot state respectively. The **yumi_lead** command executed the lead through script for generating RAPID modules. The **yumi_moveit** command initializes the interface between YuMi and the MoveIt! library.
 
-As described below, the operations performed by **yumi_server** and **yumi** can all be done just through the **yumi** command with the correct additional parameters, but this is not suggested since a more straight forward approach is to first ensure that the motion and state servers on ROS are communicating with the existing YuMi before loading YuMi into ROS.
+As described below, the operations performed by **yumi_server** and **yumi** can all be done just through the **yumi** command with the correct additional parameters, but this is not suggested since a more straight forward approach is to first ensure that the motion and state servers on ROS are communicating with the existing YuMi before loading YuMi into ROS. Executing only the **yumi** command to both load YuMi into ROS and initialize the state/motion servers has not been tested as well.
 
 ## List of YuMi Quick Commands
 
