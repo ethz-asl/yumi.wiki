@@ -105,16 +105,16 @@ Executing the **yumi_server** command in a terminal window by default will initi
 | state_servers_only | Only execute the state servers and not the motion servers in ROS |
 |     IP Address     |  Change the assumed IP address of YuMi (default: 192.168.125.1)  |
 
-If the user would like to assume that YuMi will be loaded into ROS with two grippers:
-
-```bash
-yumi_server two_grippers
-```
-
 If the user would like to run the state and motion servers in ROS with default parameters as described above:
 
 ```bash
 yumi_server
+```
+
+If the user would like to assume that YuMi will be loaded into ROS with two grippers:
+
+```bash
+yumi_server two_grippers
 ```
 
 If the user would like to only run the state servers:
