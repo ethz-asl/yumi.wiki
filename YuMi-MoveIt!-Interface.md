@@ -44,7 +44,7 @@ Once the program has been started and the terminal window has cleared with the l
 
 This program will wait for an argument from the user, determine if the provided argument is one of the recognized arguments, and if so will perform the appropriate operation as described below. Otherwise the user will be notified that the argument was not one of the recognized arguments and will wait for another input from the user. The arguments must be typed into the terminal window, and clicking the enter button on the keyboard will run the argument through the argument list.
 
-> Note: Normal terminal commands do not work in this program other than clear. Previous commands can not be retrieved by pushing the up arrow on the keyboard and so forth.
+> Note: Normal terminal commands do not work in this program other than **clear**. Previous commands can not be retrieved by pushing the up arrow on the keyboard and so forth.
 
 #### _Examples in Using the Script_
 
