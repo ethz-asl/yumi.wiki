@@ -49,11 +49,16 @@ rosrun yumi_scripts moveit_interface
 
 ## List of Additional Parameters for YuMi Quick Commands
 
-Please note that if YuMi quick commands have not been added when creating the YuMi workspace as described on the [wiki home page](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page"), then additional parameters cannot be added in the same way as they are shown below. If YuMi quick commands are not being used, if the user would like to load a simulated YuMi into ROS, visualize YuMi in RViz, and load YuMi with two grippers, then below the YuMi quick command and the non YuMi quick command versions are shown. The same conversion works with all other additional parameters for the **yumi_demo**, **yumi_server**, and **yumi** commands but not for the **yumi_lead** and **yumi_moveit** commands.
+Please note that if YuMi quick commands have not been added when creating the YuMi workspace as described on the [wiki home page](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page"), then additional parameters cannot be added in the same way as they are shown below. If YuMi quick commands are not being used, if the user would like to load a simulated YuMi into ROS, visualize YuMi in RViz, and load YuMi with two grippers, then below the YuMi quick command and the non YuMi quick command versions are shown. The same conversion works with all other additional parameters for the **yumi_demo**, **yumi_server**, and **yumi** commands but not for the **yumi_lead** and **yumi_moveit** commands. The conventions for the **yumi_lead** and **yumi_moveit** commands shown below in this section is the same convention that should be used if not using YuMi quick commands as in the example below.
 
 ```bash
 yumi_demo rviz two_grippers
 rosrun yumi_moveit_config demo.launch rviz:=true two_grippers:=true
+```
+
+```bash
+yumi_lead both test_module
+rosrun yumi_scripts lead_through both test_module
 ```
 
 #### _Loading a Simulated YuMi into ROS_
