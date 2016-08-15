@@ -2,11 +2,23 @@
 
 The process of loading YuMi into ROS with a existing YuMi is currently prone to errors and requires more operations than should be required, but the process will be fixed as a future work. The current process is described below.
 
-## Loading an Existing Vs. Simulated YuMi Into ROS
+#### _Sections_
+
+[Loading an Existing vs Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-vs-simulated-yumi-into-ros "Loading an Existing vs Simulated YuMi into ROS")
+
+[Starting YuMi State/Motion Servers and Motion Tasks](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#starting-yumi-statemotion-servers-and-motion-tasks "Starting YuMi State and Motion Servers and Motion Tasks")
+
+[Starting YiMi State/Motion Servers and Motion Tasks in ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#starting-yumi-statemotion-servers-and-motion-tasks-in-ros "Starting YuMi State/Motion Servers and Motion Tasks in ROS")
+
+[Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-yumi-into-ros "Loading YuMi into ROS")
+
+## Loading an Existing vs Simulated YuMi Into ROS
 
 The difference between loading an existing YuMi into ROS compared to a simulated YuMi is that the joint states of the YuMi arms are updated by the existing YuMi using the state server, while the joint states of a simulated YuMi is not provided by an outside system. For this reason before loading YuMi into ROS, if it is being interfaced with a existing YuMi, the state and motion servers need to be executed and connected with the existing YuMi. The state server is used to receive input from the existing YuMi in regards to the current joint values for the arms which is then published to the _joint\_states_ topic. Then when YuMi is loaded into ROS, the position of YuMi is updated to the joint states being published to the _/joint_states_ topic.
 
-## Starting YuMi State and Motion Servers and Motion Tasks
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+
+## Starting YuMi State/Motion Servers and Motion Tasks
 > Please note that this section explains how to setup YuMi to run correctly for the MoveIt! integration script. For running the lead through script, please look at the **_For Running the Lead Through Script_** subsection below.
 
 Before initiating the state and motions servers in ROS, these servers must be first initiated on YuMi. In order to do this, first ensure that all the necessary controller configurations and files have been placed on the YuMi controller as described in the [YuMi ROS integration wiki page](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration Wiki Page"). Then on the TouchPendant or through RobotStudio (if the computer running RobotStudio has been connected to YuMi) set the program pointer for the six tasks (state servers, motion servers, and motion tasks on each arm) to the main function (steps described below). Set all the tasks to active (steps described below), then the tasks can be executed using the play button on the TouchPendant or from RobotStudio.
@@ -44,6 +56,8 @@ To change the set of tasks that should be active or inactive, click the quick ac
 
 To close out of the quick access menu, click the quick access menu button on the bottom right of the screen.
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+
 ## Starting YuMi State/Motion Servers and Motion Tasks in ROS
 
 To start the state and motion servers in ROS, execute the following command if using YuMi quick commands:
@@ -80,6 +94,8 @@ Client at 192.168.125.20
 ```
 > The IP address shown above will be different depending on the IP address of the computer that is connecting with YuMi.
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+
 ## Loading YuMi into ROS
 
 Once all of the above operations have been performed successfully, then the following command can be executed to load YuMi into ROS while displaying YuMi in RViz:
@@ -92,3 +108,5 @@ yumi rviz two_grippers
 If you are not using YuMi quick commands, please find the equivalent command on the [YuMi quick commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
 YuMi should not be displayed in RViz with the current position of the existing YuMi. If the YuMi arms are moved, then the arms of YuMi will also be moved in RViz to the respective new position.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
