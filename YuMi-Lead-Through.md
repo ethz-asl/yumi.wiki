@@ -2,6 +2,18 @@
 
 The purpose of the [YuMi lead through script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/lead_through.cpp "YuMi Lead Through Script") is to be able to store the position of the YuMi arm(s) and generate a YuMi RAPID module from the stored positions. These files then can also be run through RobotStudio or on YuMi without requiring ROS if desired.
 
+#### _Sections_
+
+[Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#before-running-the-script "Before Running the Script")
+
+[Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#starting-the-script "Starting the Script")
+
+[How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#how-to-use-the-script "How to Use the Script")
+
+[RAPID Module Generation](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#rapid-module-generation "RAPID Module Generation")
+
+[ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
+
 ## Before Running the Script
 
 Before running the script, ensure that the grippers attached to YuMi have been calibrated using the TeachPendant (show below) and if you are storing points from an existing YuMi instead of just a simulated YuMi, ensure that lead through has been enable for each arm (shown below). If you are running an existing YuMi, please ensure you are using the correct YuMi quick commands to load YuMi in ROS (shown below).
@@ -34,6 +46,8 @@ yumi_demo rviz two_grippers
 ```
 > If you are not using two grippers, then replace **two_grippers** with the appropriate command. For more information on appropriate commands, please refer to the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#yumi-lead-through-script-description "Back to Top")
+
 ## Starting the Script
 
 In order to start the YuMi lead through script, run the following command:
@@ -50,6 +64,8 @@ Replace the $file_name variable with the desired file name to save the RAPID mod
 The user can also start the program in debug mode, in which case the argument **debug** would need to be supplied as the last parameter. This is an optional argument and does not need to be supplied. If it is supplied, the user will receive more feedback from the program in respect to the operations it is performing in the background.
 
 When the above command is executed, the program will check that there are at least 2 argument provided, check that the second argument is either left, right, or both, and check if a third argument exists that the argument was **debug**. Then the provided file name will be checked to ensure the file does not already exist, the program will check if grippers are attached to the arms of YuMi, and then will wait for commands from the user as described in the section below.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#yumi-lead-through-script-description "Back to Top")
 
 ## How to Use the Script
 
@@ -128,9 +144,13 @@ The gripper can then be jogged using either the _Jog +_ and _Job -_ buttons to o
 
 > 24mm is the convention used for an open gripper, the max is 25mm. 24mm is used to ensure that the gripper doesn't job too far outwards causing an error on YuMi.
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#yumi-lead-through-script-description "Back to Top")
+
 ## RAPID Module Generation
 
 Once all positions have been stored, the user should notify the program by providing the command **finish**. The program will then automatically run the appropriate functions in order to open and write the stored positions to the file provided by the user at program execution. The file(s) are placed in a folder called [modules](https://github.com/ethz-asl/yumi/tree/master/yumi_scripts/modules "Modules Folder") in the yumi_scripts package of the YuMi workspace on your computer. The ABB conventions that are used to generate the files are shown below.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#yumi-lead-through-script-description "Back to Top")
 
 ## ABB YuMi RAPID Module Conventions Used
 
@@ -220,3 +240,5 @@ robtarget_name := [[position.x,position.y,position.z],[orientation.w,orientation
 * cfx represents the configuration data for a combination of axis 5, 3, 2, and a compatibility bit
 * eax1 represents the arm angle
 * eax2 to eax6 represents 5 other external axis values, but these are not used on YuMi and thus are all set to 9E+09. This data is ignored.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through#yumi-lead-through-script-description "Back to Top")
