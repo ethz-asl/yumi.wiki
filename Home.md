@@ -1,5 +1,17 @@
 # Welcome to the YuMi Wiki!
-**_Please note that the files in this repo were made to work with ROS Indigo. If you are using any other version of ROS, you may run into issues._**
+_Please note that the files in this repo were made to work with ROS Indigo. If you are using any other version of ROS, you may run into issues._
+
+#### _Sections_
+
+[Initialize and Setup Workspace](https://github.com/ethz-asl/yumi/wiki#initialize--setup-workspace "Initialize and Setup Workspace")
+
+[Running YuMi in RViz](https://github.com/ethz-asl/yumi/wiki#running-yumi-in-rviz "Running YuMi in RViz")
+
+[Functionality of YuMi in RViz](https://github.com/ethz-asl/yumi/wiki#functionality-of-yumi-in-rviz "Functionality of YuMi in RViz")
+
+[Updating to a Newer Version](https://github.com/ethz-asl/yumi/wiki#updating-to-newer-version "Updating to a Newer Version")
+
+[Questions?](https://github.com/ethz-asl/yumi/wiki#questions "Questions?")
 
 ## Initialize & Setup Workspace
 A bash file has been made in order to full initialize and setup the YuMi ROS workspace. Please be familiar with the contents of this file before setting up the workspace
@@ -24,6 +36,8 @@ The [setup file](https://github.com/ethz-asl/yumi/blob/master/setup_ws/setupWS.b
 6. Build the workspace using catkin
 7. Ask the user if they would like to add various commands to the bashrc file for easier use of the repo **_(Recommended!)_**
 8. Notify the user if the setup of the workspace has finished successfully and advise to source the bashrc file
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
 
 ## Running YuMi in RVIZ
 > Depending on whether you allowed the setup to add quick commands, running YuMi on the real or fake controller will have different commands. Both commands are listed below to run the different YuMi files, but installing the quick commands is highly recommended due to ease of use.
@@ -69,6 +83,8 @@ roslaunch yumi_moveit_config moveit_planning_execution.launch rviz:=true two_gri
 ```
 > The commands above run the server that communicates the joint trajectories to the real controller at the default IP address (mentioned above), and runs communicates with an existing YuMi with two grippers, displaying its current state in RViz
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
+
 ## Functionality of YuMi in RViz
 > Last Updated: August 8th, 2016
 
@@ -86,6 +102,8 @@ The workspace around YuMi (table and support) is the current setup of YuMi at ET
 #### _Resources_
 To understand how to use RViz and do path planning with a manipulator, please refer to the [ROS Tutorial](http://wiki.ros.org/rviz/Tutorials "RViz ROS Tutorial")
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
+
 ## Updating to Newer Version
 In order to update the YuMi files to newly updated code from this repo, use the following commands in a terminal window:
 ```bash
@@ -97,7 +115,11 @@ git pull origin master
 
 You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that *origin* is the repo from the "ethz-asl" remote or adjust the command accordingly.
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
+
 ## Questions?
 If you have any questions, please feel free to contact: 
 
 Frederick Wachter - wachterfreddy@gmail.com
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
