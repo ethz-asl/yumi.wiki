@@ -2,11 +2,21 @@
 
 The purpose of the YuMi quick commands is to make it easier to execute the neccessary files to bring YuMi into ROS either strictly in simulation or through communication with the controller of an existing YuMi. The YuMi quick commands only work if they were added when setting up the YuMi workspace as shown on the [home wiki page](https://github.com/ethz-asl/yumi/wiki "Home Wiki Page").
 
-## YuMi Quick Commands Simple Description
+#### _Sections_
+
+[YuMi Quick Commands Description](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "YuMi Quick Commands Description")
+
+[List of YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-yumi-quick-commands "List of YuMi Quick Comamnds")
+
+[List of Additional Parameters for YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-additional-parameters-for-yumi-quick-commands "List of Additional Parameters for YuMi Quick Commands")
+
+## YuMi Quick Commands Description
 
 The YuMi quick commands consist of five command line inputs: **yumi_demo**, **yumi_server**, **yumi**, **yumi_lead**, and **yumi_moveit**. The **yumi_demo** command brings a strictly simulated YuMi into ROS. The **yumi_server** and **yumi** commands both are used for interfacing with an existing YuMi. These files load the YuMi model into ROS and communicate with the controller to send motion commands and receive the robot state respectively. The **yumi_lead** command executed the lead through script for generating RAPID modules. The **yumi_moveit** command initializes the interface between YuMi and the MoveIt! library.
 
 As described below, the operations performed by **yumi_server** and **yumi** can all be done just through the **yumi** command with the correct additional parameters, but this is not suggested since a more straight forward approach is to first ensure that the motion and state servers on ROS are communicating with the existing YuMi before loading YuMi into ROS. Executing only the **yumi** command to both load YuMi into ROS and initialize the state/motion servers has not been tested as well.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "Back to Top")
 
 ## List of YuMi Quick Commands
 
@@ -46,6 +56,8 @@ rosrun yumi_scripts lead_through
 yumi_moveit
 rosrun yumi_scripts moveit_interface
 ```
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "Back to Top")
 
 ## List of Additional Parameters for YuMi Quick Commands
 
@@ -231,3 +243,5 @@ yumi_lead test_file both debug
 #### _Running Interface Between YuMi and MoveIt!_
 
 Executing the **yumi_moveit** command in a terminal window will run the script that interfaces YuMi with the MoveIt! library and the RAPID module translator functions. There are no additional parameters for this command.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "Back to Top")
