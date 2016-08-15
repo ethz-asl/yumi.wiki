@@ -2,6 +2,16 @@
 
 The purpose of the [YuMi MoveIt! interface script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/main_script.cpp "YuMi MoveIt! Interface Script") is to interface YuMi with the MoveIt! library and RAPID Module translator functions through a set of command line inputs. YuMi can then be manipulated on a strictly simulated environment or on an existing YuMi.
 
+#### _Sections_
+
+[Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#before-running-the-script "Before Running the Script")
+
+[Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#starting-the-script "Starting the Script")
+
+[How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#how-to-use-the-script "How to Use the Script")
+
+[ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
+
 ## Before Running the Script
 
 Before running the script, YuMi needs to have been loaded into to ROS. To information on how to load YuMi into ROS, please look below. Once YuMi has been loaded, then the script can be run (instructions for running the script are in the next section).
@@ -23,6 +33,8 @@ yumi_demo rviz two_grippers
 ```
 > If you are not using two grippers, then replace **two_grippers** with the appropriate command. For more information on appropriate commands, please refer to the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+
 ## Starting the Script
 
 To start the YuMi/MoveIt! interface script, run the following command:
@@ -33,6 +45,8 @@ yumi_moveit
 > **yumi_moveit** is a YuMi quick command, for more information on how to use the command, please refer to the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
 When the above command is executed, the program will create the relevant move groups and IK solvers for the armsof YuMi, and then will wait for commands from the user as described in the section below. The command above does not require/have any additional/optional parameters.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
 
 ## How to Use the Script
 
@@ -153,6 +167,8 @@ There is one additional argument that need to be passed along with **bounds** fr
 bounds <on/off>
 ```
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+
 ## ABB YuMi RAPID Module Conventions Used
 
 #### _Axis Configurations_
@@ -241,3 +257,5 @@ robtarget_name := [[position.x,position.y,position.z],[orientation.w,orientation
 * cfx represents the configuration data for a combination of axis 5, 3, 2, and a compatibility bit
 * eax1 represents the arm angle
 * eax2 to eax6 represents 5 other external axis values, but these are not used on YuMi and thus are all set to 9E+09. This data is ignored.
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
