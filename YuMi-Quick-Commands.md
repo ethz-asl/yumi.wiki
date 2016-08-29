@@ -314,7 +314,7 @@ yumi_interface
 ---
 
 ### _Running the Interface Script Between YuMi and MoveIt! (Deprecated)_
-> This quick command below still work, but the associated script will not be improved in the future.
+> This quick command below still works, but the associated script will not be improved in the future.
 
 Executing the **yumi_moveit** command in a terminal window will run the script that interfaces YuMi with the MoveIt! library and the RAPID module translator functions. There are no additional parameters for this command.
 
