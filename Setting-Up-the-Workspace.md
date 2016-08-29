@@ -1,5 +1,5 @@
-# Welcome to the YuMi Wiki!
-_Please note that the files in this repo were made to work with ROS Indigo. If you are using any other version of ROS, you may run into issues._
+# Setting Up the Workspace
+The purpose of the [workspace setup file](https://github.com/ethz-asl/yumi/blob/master/setup_ws/setupWS.bash "Workspace Setup File") is to allow for the all the dependencies of this repo to be added automatically to a folder in the home directory in folder called _yumi\_ws_. This page describes how to use this setup file along with some basic understanding an functionality of YuMi in ROS.
 
 #### _Sections_
 
