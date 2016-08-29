@@ -6,7 +6,7 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 * [Loading Existing YuMi](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi "Loading Existing YuMi")
 * [YuMi ROS Integration](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration")
 
-**The following three wiki pages describe how to work with the repo and for documentation for the scripts that interface between MoveIt! and YuMi.**
+**The following three wiki pages describe how to work with the repo and provides documentation for the scripts that interface between MoveIt! and YuMi.**
 * [YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Node")
 * [YuMi Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Interface "YuMi Interface")
 * [YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands")
