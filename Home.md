@@ -14,3 +14,8 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 * [YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Node")
 * [YuMi Node Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Node-Interface "YuMi Node Interface")
 * (deprecated) [YuMi MoveIt! Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface "YuMi MoveIt! Interface")
+
+## Questions?
+If you have any questions, please feel free to contact: 
+
+Frederick Wachter - wachterfreddy@gmail.com
