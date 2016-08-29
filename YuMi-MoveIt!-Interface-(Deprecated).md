@@ -1,4 +1,5 @@
-# YuMi MoveIt! Interface Description
+# YuMi MoveIt! Interface Description (Deprecated)
+> This script is still included in the repo, but will not be improved in the future.
 
 The purpose of the [YuMi MoveIt! interface script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/main_script.cpp "YuMi MoveIt! Interface Script") is to interface YuMi with the MoveIt! library and RAPID Module translator functions through a set of command line inputs. YuMi can then be manipulated on a strictly simulated environment or on an existing YuMi.
 
