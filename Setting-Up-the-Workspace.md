@@ -116,10 +116,3 @@ git pull origin master
 You do not need to update the YuMi quick commands when updating any code in this repo (unless the user deleted code after pulling or cloning). If you have multiple remotes for this repo, please ensure that *origin* is the repo from the "ethz-asl" remote or adjust the command accordingly.
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
-
-## Questions?
-If you have any questions, please feel free to contact: 
-
-Frederick Wachter - wachterfreddy@gmail.com
-
-[Back to top](https://github.com/ethz-asl/yumi/wiki#welcome-to-the-yumi-wiki "Back to Top")
