@@ -10,5 +10,5 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 * [YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Node")
 * [YuMi Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Interface "YuMi Interface")
 * [YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands")
-* (depricated) [YuMi Lead Through](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "YuMi Lead Through")
+* [YuMi Lead Through](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "YuMi Lead Through")
 * (depricated) [YuMi MoveIt! Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface "YuMi MoveIt! Interface")
