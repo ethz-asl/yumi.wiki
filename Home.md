@@ -13,7 +13,7 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 * [YuMi Node Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Node-Interface "YuMi Node Interface")
 * [YuMi Leap Motion Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Leap-Motion-Interface "YuMi Leap Motion Interface")
 * [YuMi Lead Through](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "YuMi Lead Through")
-* (deprecated) [YuMi MoveIt! Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface "YuMi MoveIt! Interface")
+* (deprecated) [YuMi MoveIt! Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated) "YuMi MoveIt! Interface")
 
 ## Questions?
 If you have any questions, please feel free to contact: 
