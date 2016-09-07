@@ -73,6 +73,11 @@ Click on one of the tasks (**Figure 7** shows the screen if the T_ROB_L task is 
 
 This process will need to be repeated for each of the tasks. Push the menu button on the top right, then press the _Program Editor_ button again. Click a different task than has been previously chosen, then reset the program pointer to main as described above. This needs to be done for all six tasks.
 
+When setting the program pointer to the main function for the 4 server tasks (left and right motion server, left and right state server), an error will pop up similar to the one shown below in **Figure 9**. If this occurs, it is normal. This would need to be fixed in the RAPID code. When this error appears, click the _Acknowledge_ button on the bottom right of the screen to make it go away. If all the task windows are displayed, the user does not need to click the _Acknowledge_ button four time each time the tasks need to be reset. To only need to push the button once, after the first time a tasks program pointer is set to the main function and the screen appears, instead of pushing the _Acknowledge_ button, click a window of another task. Each of the server tasks program pointers can then be set to the main function without the error continually popping up. Once all the server tasks pointer pointers have been reset, then click the wide bar at the top of the screen to bring up the error again. Now the _Acknowledge_ button can be clicked to allow for the tasks to be executed.
+
+<p align="center">SERVER RESET ERROR IMAGE</p>
+<p align="center">Figure 9</p>
+
 There can be six different windows open at the same time. The windows are shown at the bottom of the screen as buttons that allow the user to easily switch to a previous window. After resetting the program pointer for each task, the RAPID editors for each task can be cycled through by clicking their respective window button at the bottom of the screen. If the user wishes to open another window when six windows are already displayed, then a message will pop-up letting the user to know that there can't be more than size screens displayed. To close out of a window, click its respective button at the bottom of the screen and click the close button on the top right of the screen (shown as an **X**).
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
@@ -95,10 +100,10 @@ To stop the tasks, simply click the stop button on the bottom right of the Touch
 
 ### Errors
 
-During execution, if YuMi is about to reach a collision, detects contact with an external objects that is over a certain threshold, or some of the other integrated safety features are triggered, than an error screen will be displayed on the TouchPendant as shown below in **Figure 9**. When this happens, the task that triggered the error (most likely the T_ROB_L or T_ROB_R task) will be stopped, but the other tasks will continue to executed. Since all of the tasks are needed to properly communicate with an external computer that is running ROS, the tasks need to be stopped and restarted before trying to continue to interface with YuMi from an external computer. The steps to stop and restart all of the tasks is shown above in the **_Stopping and Re-Running the Tasks_** section.
+During execution, if YuMi is about to reach a collision, detects contact with an external objects that is over a certain threshold, or some of the other integrated safety features are triggered, than an error screen will be displayed on the TouchPendant as shown below in **Figure 10**. When this happens, the task that triggered the error (most likely the T_ROB_L or T_ROB_R task) will be stopped, but the other tasks will continue to executed. Since all of the tasks are needed to properly communicate with an external computer that is running ROS, the tasks need to be stopped and restarted before trying to continue to interface with YuMi from an external computer. The steps to stop and restart all of the tasks is shown above in the **_Stopping and Re-Running the Tasks_** section.
 
 <p align="center">MOTION SUPERVISION ERROR IMAGE</p>
-<p align="center">Figure 9</p>
+<p align="center">Figure 10</p>
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
 
@@ -106,23 +111,26 @@ During execution, if YuMi is about to reach a collision, detects contact with an
 
 ### Enabling Lead Through Mode
 
-YuMi has a built in lead through mode which initiated a gravity compensating controller on the specified arm. This allows for the arm to be manually moved without affecting any of the internal hardware. To get to this mode, click the menu button on the top left of the screen, then click _Jogging_. Then screen should look similar to **Figure 10** below. To enable to the lead through mode, click the button labeled _Enable Lead-through_ at the bottom right of the Jogging window. The gravity compensating controller will then be activated on the current mechanical unit, as displayed in the Jogging window.
-
-Changing the active mechanical group can either be done by clicking the text on the right of the _Mechanical unit:_ property shown at the top of the Jogging window, or by clicking the button on the right side of the TouchPendant (not the screen) that shows a three link robot arm on the right of two white rectangles and a white upside down T-bar.
+YuMi has a built in lead through mode which initiated a gravity compensating controller on the specified arm. This allows for the arm to be manually moved without affecting any of the internal hardware. To get to this mode, click the menu button on the top left of the screen, then click _Jogging_. Then screen should look similar to **Figure 11** below. To enable to the lead through mode, click the button labeled _Enable Lead-through_ at the bottom right of the Jogging window. The gravity compensating controller will then be activated on the current mechanical unit, as displayed in the Jogging window.
 
 <p align="center">JOGGING SCREEN IMAGE</p>
-<p align="center">Figure 10</p>
+<p align="center">Figure 11</p>
+
+Changing the active mechanical group can either be done by clicking the text on the right of the _Mechanical unit:_ property shown at the top of the Jogging window, or by clicking the button on the right side of the TouchPendant (not the screen) that shows a three link robot arm on the right of two white rectangles and a white upside down T-bar.
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
 
 ### Changing Gripper IP
 
-To move the gripper on the TouchPendant, click the menu button at the top right of the screen, then click _Smart Gripper_. This will bring you to a screen that should look the same as below in **Figure 11**. 
+To move the gripper on the TouchPendant, click the menu button at the top right of the screen, then click _Smart Gripper_. This will bring you to a screen that should look the same as below in **Figure 12**. 
 
 <p align="center">SMART GRIPPER SCREEN IMAGE</p>
-<p align="center">Figure 11</p>
+<p align="center">Figure 12</p>
 
-The left most button labeled _Configuration_ will bring you to a screen as shown below in **Figure 12**. Each gripper has its own IP address that is set by sending it a command. If a gripper with the IP of a left gripper (192.168.125.40 for the left gripper, 192.168.125.30 for the right gripper) is placed on the right arm, then YuMi will recognize that gripper as still being a left gripper. 
+The left most button labeled _Configuration_ will bring you to a screen as shown below in **Figure 13**. Each gripper has its own IP address that is set by sending it a command. If a gripper with the IP of a left gripper (192.168.125.40 for the left gripper, 192.168.125.30 for the right gripper) is placed on the right arm, then YuMi will recognize that gripper as still being a left gripper. 
+
+<p align="center">GRIPPER CONFIGURATION IMAGE</p>
+<p align="center">Figure 13</p>
 
 To change the IP of the gripper, the _Right to left_ and _Left to right_ buttons can be used to override the IP. The best way to do this is to turn off the other gripper (if attached), which can be done by clicking its respective button the left side of the Configuration screen in the button group labeled _Power Switch_. Once the other gripper is completely off, then push whichever button is active to on the right side of the screen to change the IP of the gripper. This process can be repeated for the other hand if it is necessary to change its IP.
 
@@ -130,12 +138,12 @@ To change the IP of the gripper, the _Right to left_ and _Left to right_ buttons
 
 ### Moving the Gripper Using the TouchPendant
 
-To move the gripper on the TouchPendant, click the menu button at the top right of the screen, then click _Smart Gripper_. This will bring you to a screen that should look the same as in **Figure 11** above. 
+To move the gripper on the TouchPendant, click the menu button at the top right of the screen, then click _Smart Gripper_. This will bring you to a screen that should look the same as in **Figure 12** above. 
 
-To move one of the gripper, click its respective button on the current screen. The screen should then look the same as **Figure 12** below. To decrease the amount the gripper is open, click the _Job -_ button, and vice versa for the _Job +_ button. 
+To move one of the gripper, click its respective button on the current screen. The screen should then look the same as **Figure 14** below. To decrease the amount the gripper is open, click the _Job -_ button, and vice versa for the _Job +_ button. 
 
 <p align="center">GRIPPER MANIPULATE UI IMAGE</p>
-<p align="center">Figure 12</p>
+<p align="center">Figure 14</p>
 
 To move to a specified location, enter the desired gripper position in millimeters on the right of the _Move to_ button, then click the _Move to_ button. Same goes for the _Grip to_ button, but the _Grip to_ button will hold the specified position with the force displayed on the bottom right of the screen on the right of the label _Force: (N)_. This force can also be adjusted by clicking on the edit box on the right of the text _Force: (N)_.
 
