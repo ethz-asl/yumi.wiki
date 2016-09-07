@@ -3,8 +3,9 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 
 **The following three wiki pages describe how to setup the YuMi workspace and working with YuMi:**
 * [Setting Up the Workspace](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace "Setting Up the Workspace")
-* [Loading Existing YuMi](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi "Loading Existing YuMi")
 * [YuMi ROS Integration](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration")
+* [Setting up YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting up YuMi")
+* [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
 
 **The following three wiki pages describe how to work with the repo and provides documentation for the scripts that interface between MoveIt! and YuMi.**
 * [YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Node")
