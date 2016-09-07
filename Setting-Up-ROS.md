@@ -2,19 +2,19 @@
 
 #### _Sections_
 
-[Loading an Existing vs Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-vs-simulated-yumi-into-ros "Loading an Existing vs Simulated YuMi into ROS")
+[Loading an Existing vs Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-vs-simulated-yumi-into-ros "Loading an Existing vs Simulated YuMi into ROS")
 
-[Before Connecting to YuMi from ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#before-connecting-to-yumi-from-ros "Before Connecting to YuMi from ROS")
+[Before Connecting to YuMi from ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#before-connecting-to-yumi-from-ros "Before Connecting to YuMi from ROS")
 
-[Starting YiMi State/Motion Servers and Motion Tasks in ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#starting-yumi-statemotion-servers-and-motion-tasks-in-ros "Starting YuMi State/Motion Servers and Motion Tasks in ROS")
+[Starting YiMi State/Motion Servers and Motion Tasks in ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#starting-yumi-statemotion-servers-and-motion-tasks-in-ros "Starting YuMi State/Motion Servers and Motion Tasks in ROS")
 
-[Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-yumi-into-ros "Loading YuMi into ROS")
+[Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-yumi-into-ros "Loading YuMi into ROS")
 
 ## Loading an Existing vs Simulated YuMi Into ROS
 
 The difference between loading an existing YuMi into ROS compared to a simulated YuMi is that the joint states of the YuMi arms are updated by the existing YuMi using the state server, while the joint states of a simulated YuMi is not provided by an outside system. For this reason before loading YuMi into ROS, if it is being interfaced with a existing YuMi, the state and motion servers need to be executed and connected with the existing YuMi. The state server is used to receive input from the existing YuMi in regards to the current joint values for the arms which is then published to the _joint\_states_ topic. Then when YuMi is loaded into ROS, the position of YuMi is updated to the joint states being published to the _/joint_states_ topic.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-yumi-into-ros "Back to Top")
 
 ## Before Connecting to YuMi from ROS
 
@@ -36,7 +36,7 @@ Once the state servers have been executed and are waiting for a connection, then
 Waiting for connection.
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-yumi-into-ros "Back to Top")
 
 ## Starting YuMi State/Motion Servers and Motion Tasks in ROS
 
@@ -74,7 +74,7 @@ Client at 192.168.125.20
 ```
 > The IP address shown above will be different depending on the IP address of the computer that is connecting with YuMi.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-yumi-into-ros "Back to Top")
 
 ## Loading YuMi into ROS
 
@@ -89,4 +89,4 @@ If you are not using YuMi quick commands, please find the equivalent command on 
 
 YuMi should be displayed in RViz with the current position of the existing YuMi. If the YuMi arms are moved, then the arms of YuMi will also be moved in RViz to the respective new position.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-yumi-into-ros "Back to Top")
