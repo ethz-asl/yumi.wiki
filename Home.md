@@ -6,11 +6,12 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 * [YuMi ROS Integration](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration")
 * [Setting up YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting up YuMi")
 * [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
+* [YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands")
 
-**The following three wiki pages describe how to work with the repo and provides documentation for the scripts that interface between MoveIt! and YuMi.**
+**The following wiki pages describe how to work with the YuMi repo and provides documentation for the scripts that interface between MoveIt! and YuMi.**
 * [YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Node")
 * [YuMi Node Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Node-Interface "YuMi Node Interface")
-* [YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands")
+* [YuMi Leap Motion Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-Leap-Motion-Interface "YuMi Leap Motion Interface")
 * [YuMi Lead Through](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "YuMi Lead Through")
 * (deprecated) [YuMi MoveIt! Interface](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface "YuMi MoveIt! Interface")
 
