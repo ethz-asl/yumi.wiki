@@ -30,7 +30,7 @@ Once the YuMi has been turned on, the TouchPendant screen should be similar to *
 <p align="center">INITIAL SCREEN IMAGE</p>
 <p align="center">Figure 1</p>
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ## Setup YuMi for ROS Interface
 
@@ -51,7 +51,7 @@ If YuMi has just been turned on, then the state server tasks (at the bottom) sho
 <p align="center">AFTER STOP TASK IMAGE</p>
 <p align="center">Figure 4</p>
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Set Program Pointer to Main Function for All Tasks
 
@@ -80,7 +80,7 @@ When setting the program pointer to the main function for the 4 server tasks (le
 
 There can be six different windows open at the same time. The windows are shown at the bottom of the screen as buttons that allow the user to easily switch to a previous window. After resetting the program pointer for each task, the RAPID editors for each task can be cycled through by clicking their respective window button at the bottom of the screen. If the user wishes to open another window when six windows are already displayed, then a message will pop-up letting the user to know that there can't be more than size screens displayed. To close out of a window, click its respective button at the bottom of the screen and click the close button on the top right of the screen (shown as an **X**).
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Running the Tasks
 
@@ -90,13 +90,13 @@ The calibration includes the gripper moving towards the close position, then ope
 
 If one of the grippers does not move at all, then most likely the tasks program pointer was not set to the main function. Stop the tasks, set the tasks program pointers to the main function, then restart all of the tasks as described below. 
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Stopping and Re-Running the Tasks
 
 To stop the tasks, simply click the stop button on the bottom right of the TouchPendant (not the screen). If the user would like to re-run the tasks, first set all of the tasks program pointer to the main functions, as described above, then click the play button on the bottom right of the TouchPendant (not the screen).
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Errors
 
@@ -105,7 +105,7 @@ During execution, if YuMi is about to reach a collision, detects contact with an
 <p align="center">MOTION SUPERVISION ERROR IMAGE</p>
 <p align="center">Figure 10</p>
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ## Other Basic Functionality
 
@@ -118,7 +118,7 @@ YuMi has a built in lead through mode which initiated a gravity compensating con
 
 Changing the active mechanical group can either be done by clicking the text on the right of the _Mechanical unit:_ property shown at the top of the Jogging window, or by clicking the button on the right side of the TouchPendant (not the screen) that shows a three link robot arm on the right of two white rectangles and a white upside down T-bar.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Changing Gripper IP
 
@@ -134,7 +134,7 @@ The left most button labeled _Configuration_ will bring you to a screen as shown
 
 To change the IP of the gripper, the _Right to left_ and _Left to right_ buttons can be used to override the IP. The best way to do this is to turn off the other gripper (if attached), which can be done by clicking its respective button the left side of the Configuration screen in the button group labeled _Power Switch_. Once the other gripper is completely off, then push whichever button is active to on the right side of the screen to change the IP of the gripper. This process can be repeated for the other hand if it is necessary to change its IP.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
 
 ### Moving the Gripper Using the TouchPendant
 
@@ -155,4 +155,4 @@ To go back to the previous screen to manipulate the other gripper, click the _Cl
 
 If the program stopped and the last command sent to one of the grippers is to grip inward with a force, then go the the grippers respective menu as described above, and click the _Job +_ button to open the gripper.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
