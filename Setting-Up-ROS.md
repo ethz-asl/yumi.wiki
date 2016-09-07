@@ -36,6 +36,8 @@ Once the state servers have been executed and are waiting for a connection, then
 Waiting for connection.
 ```
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi#loading-an-existing-yumi-into-ros "Back to Top")
+
 ## Starting YuMi State/Motion Servers and Motion Tasks in ROS
 
 To start the state and motion servers in ROS, execute the following command if using YuMi quick commands:
