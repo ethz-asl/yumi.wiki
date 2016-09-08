@@ -165,24 +165,24 @@ To insure all of the tasks run properly the next time the motion tasks are execu
 Then click the stop button on the bottom right of the TouchPendant (not the screen). All the tasks should now have the status of "Stop" as shown in **Figure 15** below.
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/All_Tasks_Stopped.JPG" height="300px"/></p>
-<p align="center">Figure 14. All Tasks Set to Active and Stopped.</p>
+<p align="center">Figure 15. All Tasks Set to Active and Stopped.</p>
 
-Then go through each of the six tasks in the program editor and set their program pointers to their main function, as described in the **_Set Program Pointer to Main Function for All Tasks_** section above. when resetting the program pointer for one of the state or motion server tasks, the error shown in **Figure 15** may be shown. This is normal since these tasks are meant to be semi-static (running in the background) and are not generally supposed to be stopped unless an error occurs. Click the _Acknowledge_ button on the bottom left of the screen, and continue setting the program pointers for the remaining tasks to their main functions.
+Then go through each of the six tasks in the program editor and set their program pointers to their main function, as described in the **_Set Program Pointer to Main Function for All Tasks_** section above. when resetting the program pointer for one of the state or motion server tasks, the error shown in **Figure 16** may be shown. This is normal since these tasks are meant to be semi-static (running in the background) and are not generally supposed to be stopped unless an error occurs. Click the _Acknowledge_ button on the bottom left of the screen, and continue setting the program pointers for the remaining tasks to their main functions.
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/Server_Restart_Error.JPG" height="300px"/></p>
-<p align="center">Figure 15. Server Program Pointer Reset Error.</p>
+<p align="center">Figure 16. Server Program Pointer Reset Error.</p>
 
-Once all of the program pointers have been set to their main function for each of the six tasks, open up the active tasks list again as described above. Set only the state and motion server tasks as active as shown in **Figure 16** below, by unchecking the top two tasks (motion tasks). Click the play button on the bottom right of the TouchPendant (not the screen) to execute the four semi-static tasks. The screen should then update those four tasks to have the status of "Go" as shown in **Figure 17** below.
+Once all of the program pointers have been set to their main function for each of the six tasks, open up the active tasks list again as described above. Set only the state and motion server tasks as active as shown in **Figure 17** below, by unchecking the top two tasks (motion tasks). Click the play button on the bottom right of the TouchPendant (not the screen) to execute the four semi-static tasks. The screen should then update those four tasks to have the status of "Go" as shown in **Figure 18** below.
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/Server_Tasks_Active.JPG" height="300px"/>/p>
-<p align="center">Figure 16. Only State and Motion Server Tasks Set as Active.</p>
+<p align="center">Figure 17. Only State and Motion Server Tasks Set as Active.</p>
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/Server_Go_Status.JPG" height="300px"/></p>
-<p align="center">Figure 17. State and Motion Server Tasks in "Go" State.</p>
+<p align="center">Figure 18. State and Motion Server Tasks in "Go" State.</p>
 
-Once this is done, then uncheck each of the state and motion server tasks, and check the motion tasks. The screen should look the same as **Figure 18** below. Then click the play button on the bottom right of the TouchPendant (not the screen). Once both grippers (if using two grippers) calibrate, YuMi is then ready to connect with ROS again.
+Once this is done, then uncheck each of the state and motion server tasks, and check the motion tasks. The screen should look the same as **Figure 19** below. Then click the play button on the bottom right of the TouchPendant (not the screen). Once both grippers (if using two grippers) calibrate, YuMi is then ready to connect with ROS again.
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/Motion_Tasks_Active.JPG" height="300px"/></p>
-<p align="center">Figure 18. Only Motion Tasks Set to Active.</p>
+<p align="center">Figure 19. Only Motion Tasks Set to Active.</p>
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
