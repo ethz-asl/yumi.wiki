@@ -19,7 +19,7 @@ Before running the script, YuMi needs to have been loaded into to ROS. To inform
 
 #### _YuMi Quick Commands for loading an Existing or Strictly Simulated YuMi into ROS_
 
-If you will be using an existing YuMi, please run the the commands below in separate terminal windows to load YuMi into ROS. Please ensure that after executing the first command that the state/motion servers have loaded properly before running the second command. For more information on how to know if the state/motion servers have loaded properly, please take a look at the [Setting up YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting up YuMi").
+If you will be using an existing YuMi, please run the the commands below in separate terminal windows to load YuMi into ROS. Please ensure that after executing the first command that the state/motion servers have loaded properly before running the second command. For more information on how to know if the state/motion servers have loaded properly, please take a look at the [Setting up ROS wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS Wiki Page").
 
 ```bash
 yumi_server state_servers_only two_grippers
