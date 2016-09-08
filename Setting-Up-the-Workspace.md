@@ -3,11 +3,11 @@ The purpose of the [workspace setup file](https://github.com/ethz-asl/yumi/blob/
 
 #### _Sections_
 
-[Initialize and Setup Workspace](https://github.com/ethz-asl/yumi/wiki#initialize--setup-workspace "Initialize and Setup Workspace")
+[Initialize and Setup Workspace](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace#initialize-and-setup-workspace "Initialize and Setup Workspace")
 
 [Running YuMi with ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace#running-yumi-with-ros "Running YuMi with ROS")
 
-## Initialize & Setup Workspace
+## Initialize and Setup Workspace
 A bash file has been made in order to full initialize and setup the YuMi ROS workspace. Please be familiar with the contents of this file before setting up the workspace
 
 #### _Run Workspace Setup Script_
