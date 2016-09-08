@@ -1,4 +1,4 @@
-# YuMi Quick Commands
+# YuMi Quick Commands Information
 
 The purpose of the YuMi quick commands is to make it easier to execute the neccessary files to bring YuMi into ROS either strictly in simulation or through communication with the controller of an existing YuMi. The YuMi quick commands only work if they were added when setting up the YuMi workspace as shown on the [home wiki page](https://github.com/ethz-asl/yumi/wiki "Home Wiki Page").
 
@@ -24,7 +24,7 @@ The YuMi quick commands consist of five command line inputs: **yumi_demo**, **yu
 
 As described below, the operations performed by **yumi_server** and **yumi** can all be done just through the **yumi** command with the correct additional parameters, but this is not suggested since a more straight forward approach is to first ensure that the motion and state servers on ROS are communicating with the existing YuMi before loading YuMi into ROS. Executing only the **yumi** command to both load YuMi into ROS and initialize the state/motion servers has not been tested as well.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ## List of YuMi Quick Commands
 
@@ -78,7 +78,7 @@ yumi_moveit
 rosrun yumi_scripts moveit_interface
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ## List of Additional Parameters for YuMi Quick Commands
 
@@ -96,7 +96,7 @@ rosrun yumi_scripts lead_through both test_module
 
 Please also note that the ***yumi_moveit** quick command has been deprecated. This command can still be used, but the associated script will not be improved in the future.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -134,7 +134,7 @@ yumi_demo rviz two_grippers
 ```
 > Please note that the order of the parameters does not matter
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -197,7 +197,7 @@ yumi rviz two_grippers robot_interface state_servers_only 192.168.1.1
 ```
 > Please note that the order of the parameters does not matter
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -243,7 +243,7 @@ yumi_server two_grippers state_servers_only 192.168.1.1
 ```
 > Please note that the order of the parameters does not matter
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -279,7 +279,7 @@ yumi_lead test_file both debug
 ```
 > Please note that the order of the parameters **does** matter
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -293,7 +293,7 @@ To execute the YuMi node, run the following command:
 yumi_node
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -309,7 +309,7 @@ To run the YuMi interface file, run the following command:
 yumi_interface
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
 ---
 
@@ -324,4 +324,4 @@ To execute the MoveIt! interface script, run the following command:
 yumi_moveit
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
