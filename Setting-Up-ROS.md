@@ -29,6 +29,8 @@ yumi_demo rviz two_grippers
 ```
 > If you are not using two grippers on YuMi, then replace **two_grippers** with the appropriate command. For more information on appropriate commands, please refer to the [YuMi quick commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
+All of the functionality of working with an existing YuMi described in the wiki pages can also be used for only a simulated YuMi, but instead of interacting with an existing YuMi, the only simulated YuMi will be manipulated.
+
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#setting-up-ros-for-yumi-interface "Back to Top")
 
 ## Before Connecting to YuMi from ROS
