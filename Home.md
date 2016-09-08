@@ -3,7 +3,7 @@ _Please note that the files in this repo were made to work with ROS Indigo. If y
 
 **The following three wiki pages describe how to setup the YuMi workspace and working with YuMi:**
 * [Setting Up the Workspace](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace "Setting Up the Workspace")
-* [YuMi ROS Integration](https://github.com/ethz-asl/yumi/wiki/YuMi-ROS-Integration "YuMi ROS Integration")
+* [Setting up YuMi in RobotStudio](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio "Setting up YuMi in RobotStudio")
 * [Setting up YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting up YuMi")
 * [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
 * [YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands")
