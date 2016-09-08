@@ -184,3 +184,5 @@ Once this is done, then uncheck each of the state and motion server tasks, and c
 
 <p align="center"><img src="https://github.com/ethz-asl/yumi/blob/addition/Demo/misc/documentation/yumi_setup/Motion_Tasks_Active.JPG" height="300px"/></p>
 <p align="center">Figure 18. Only Motion Tasks Set to Active.</p>
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
