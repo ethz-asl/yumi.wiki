@@ -5,13 +5,13 @@ The purpose of the [YuMi MoveIt! interface script](https://github.com/ethz-asl/y
 
 #### _Sections_
 
-[Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#before-running-the-script "Before Running the Script")
+[Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#before-running-the-script "Before Running the Script")
 
-[Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#starting-the-script "Starting the Script")
+[Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "Starting the Script")
 
-[How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#how-to-use-the-script "How to Use the Script")
+[How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "How to Use the Script")
 
-[ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
+[ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
 
 ## Before Running the Script
 
@@ -34,7 +34,7 @@ yumi_demo rviz two_grippers
 ```
 > If you are not using two grippers, then replace **two_grippers** with the appropriate command. For more information on appropriate commands, please refer to the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#yumi-moveit-interface-description-deprecated "Back to Top")
 
 ## Starting the Script
 
@@ -47,7 +47,7 @@ yumi_moveit
 
 When the above command is executed, the program will create the relevant move groups and IK solvers for the armsof YuMi, and then will wait for commands from the user as described in the section below. The command above does not require/have any additional/optional parameters.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#yumi-moveit-interface-description-deprecated "Back to Top")
 
 ## How to Use the Script
 
@@ -168,7 +168,7 @@ There is one additional argument that need to be passed along with **bounds** fr
 bounds <on/off>
 ```
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#yumi-moveit-interface-description-deprecated "Back to Top")
 
 ## ABB YuMi RAPID Module Conventions Used
 
@@ -259,4 +259,4 @@ robtarget_name := [[position.x,position.y,position.z],[orientation.w,orientation
 * eax1 represents the arm angle
 * eax2 to eax6 represents 5 other external axis values, but these are not used on YuMi and thus are all set to 9E+09. This data is ignored.
 
-[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface#yumi-moveit-interface-description "Back to Top")
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#yumi-moveit-interface-description-deprecated "Back to Top")
