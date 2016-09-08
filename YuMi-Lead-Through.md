@@ -31,7 +31,7 @@ On the TeachPendant, click the menu drop down button on the top left of the scre
 
 If you did not allow for YuMi quick commands to be added when setting up your workspace, then please take a look at the [YuMi Quick Commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page") to find their command line equivalents.
 
-If you will be using an existing YuMi, please run the the commands below in separate terminal windows to load YuMi into ROS. Please ensure that after executing the first command that the state/motion servers have loaded properly before running the second command. For more information on how to know if the state/motion servers have loaded properly, please take a look at the [loading an existing YuMi into ROS page](https://github.com/ethz-asl/yumi/wiki/Loading-Existing-YuMi "Load an Existing YuMi into ROS").
+If you will be using an existing YuMi, please run the the commands below in separate terminal windows to load YuMi into ROS. Please ensure that after executing the first command that the state/motion servers have loaded properly before running the second command. For more information on how to know if the state/motion servers have loaded properly, please take a look at the [Setting up ROS wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS Wiki Page").
 
 ```bash
 yumi_server state_servers_only two_grippers
