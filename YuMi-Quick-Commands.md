@@ -4,19 +4,16 @@ The purpose of the YuMi quick commands is to make it easier to execute the necce
 
 #### _Sections_
 
-[YuMi Quick Commands Description](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "YuMi Quick Commands Description")
-
-[List of YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-yumi-quick-commands "List of YuMi Quick Comamnds")
-
-[List of Additional Parameters for YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-additional-parameters-for-yumi-quick-commands "List of Additional Parameters for YuMi Quick Commands")
-
-* [Loading a Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#loading-a-simulated-yumi-into-ros "Loading a Simulated YuMi into ROS")
-* [Loading an Existing YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#loading-an-existing-yumi-into-ros "Loading an Existing YuMi into ROS")
-* [Executing State and Motion Servers for an Existing YuMi](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#executing-state-and-motion-servers-for-an-existing-yumi "Executing State and Motion Servers for an Existing YuMi")
-* [Generating YuMi RAPID Modules](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#generating-yumi-rapid-modules "Generating YuMi RAPID Modules")
-* [Running the YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node "Running the YuMi Node")
-* [Running the YuMi Node Interface Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node-interface-script "Running the YuMi Node Interface Script")
-* [Running the Interface Script Between YuMi and MoveIt! (Deprecated)](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-interface-script-between-yumi-and-moveit-deprecated "Running the InterfaceScript Between YuMi and MoveIt! (Deprecated)")
+* [YuMi Quick Commands Description](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-description "YuMi Quick Commands Description")
+* [List of YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-yumi-quick-commands "List of YuMi Quick Comamnds")
+* [List of Additional Parameters for YuMi Quick Commands](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#list-of-additional-parameters-for-yumi-quick-commands "List of Additional Parameters for YuMi Quick Commands")
+  * [Loading a Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#loading-a-simulated-yumi-into-ros "Loading a Simulated YuMi into ROS")
+  * [Loading an Existing YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#loading-an-existing-yumi-into-ros "Loading an Existing YuMi into ROS")
+  * [Executing State and Motion Servers for an Existing YuMi](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#executing-state-and-motion-servers-for-an-existing-yumi "Executing State and Motion Servers for an Existing YuMi")
+  * [Generating YuMi RAPID Modules](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#generating-yumi-rapid-modules "Generating YuMi RAPID Modules")
+  * [Running the YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node "Running the YuMi Node")
+  * [Running the YuMi Node Interface Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node-interface-script "Running the YuMi Node Interface Script")
+  * [Running the Interface Script Between YuMi and MoveIt! (Deprecated)](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-interface-script-between-yumi-and-moveit-deprecated "Running the InterfaceScript Between YuMi and MoveIt! (Deprecated)")
 
 ## YuMi Quick Commands Description
 
