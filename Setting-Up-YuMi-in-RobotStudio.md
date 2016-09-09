@@ -1,17 +1,48 @@
 # YuMi ROS Integration in RobotStudio
-If you run into any issues during or after following these instructions, please take a look at the __Troubleshooting__ section at the bottom of this Wiki for potential solutions.
+The process of setting up the YuMi controller to be able to communicate in ROS is described below.
 
-## Before Setting Up Controller
-**_Parallels Setup or be able to communicate_**  
-**_Downloading this repo on Windows_**  
-**_Definition of existing vs simulated YuMi_**  
+**_Sections_**
+
+[Before Setting Up the Controller]("Before Setting Up the Controller")
+* [Using an Existing System Backup File]("Using an Existing System Backup File")
+* [Updating YuMi Software and Firmware]("Updating YuMi Software and Firmware")
+
+[Connecting to the Controller]("Setting Up the Controller")
+
+[Transfer ROS Modules to Controller]("Transfer ROS Modules to Controller")
+
+[Setup YuMi Controller]("Setup YuMi Controller")
+
+[Other Relevant Information Regarding YuMi]("Other Relevant Information Regarding YuMi")
+
+[Moving Forward]("Moving Forward")
+
+## Before Setting Up the Controller
 **_Question: How to download RobotWare for grippers?_**
 
-### _Using Existing System Backup File_
-A backup of the YuMi system after following the steps detailed below has been included in this repo. This file allows you skip the steps below and begin controlling YuMi from ROS RViz. It is recommended to use the steps detailed below to setup the controller instead of using this file to ensure you understand how these files are added to the controller, and to ensure that these files integrate with YuMi correctly.
+### _Using an Existing System Backup File_
+A set of backups of the YuMi system are included in this repo. This file allows you skip the steps shown below and continue with setting up YuMi to communicate with ROS as described in the [Setting Up YuMi wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting Up YuMi Wiki Page") and connecting ROS with YuMi as described in the [Setting Up ROS wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting Up ROS Wiki Page"). It is recommended to at least understand the process of setting up the YuMi controller in case an issues arise. The system backups should work with all YuMi robots as long as YuMi has been loaded with the proper firmware as described below in the section **_Updating YuMi Software and Firmware_**.
 
-#### _Existing YuMi_
-Below are details on how to setup the YuMi controller using the system backup folder located [here](https://github.com/ethz-asl/yumi/blob/master/yumi_support/system/backups/YuMi_Backup_Standard "YuMi System Backup").
+The backups included in the repo are listed below along with descriptions.
+
+* [Two Grippers](https://github.com/ethz-asl/yumi/tree/master/yumi_support/system_backups/YuMiBackup_Grippers "Two Grippers")
+* [Two Grippers Real Time](https://github.com/ethz-asl/yumi/tree/master/yumi_support/system_backups/YuMiBackup_Grippers_RealTime "Two Grippers Real Time")
+* [Only Right Gripper](https://github.com/ethz-asl/yumi/tree/master/yumi_support/system_backups/YuMiBackup_OnlyRightGripper "Only Right Gripper")
+
+**_Two Grippers_**
+
+This backup is meant for a YuMi that has a gripper attached to each arm. YuMi is set up to wait for trajectories to be sent, construct a full trajectory, then send the full trajectory to the motion task to be executed. The speed of the arms is determined by the time_from_start variable provided in the [published joint trajectory](http://docs.ros.org/kinetic/api/trajectory_msgs/html/msg/JointTrajectory.html "Trajectory Messages - Joint Trajectory Documentation"). Since the full trajectoy is first constructed then sent to the motion task to be executed, there can be up to a few second delay between sending a trajectory and executing the trajectory.
+
+**_Two Grippers Real Time_**
+
+This backup is meant for a YuMi that has a gripper atached to each arm. YuMi is setup up to receive a trajectory point, immediately allow for the motion task to pull the trajectory point and execute the motion as quick as possible. This cycle is repeated as new trajectory points ar received. Unlike the previous system backup, the full trajectory is not costructed before the motion task is allowed to execute the trajectory. This gives a seemingly real-time motion on YuMi as long as each trajectory point is not far from the original position of the arms (3-10mm change is stable). If the trajectory points are far away from the original position of the arms, then a delay will begin to occur since YuMi needs time to finish a trajector before executing a new one.
+
+**_Only Right Gripper_**
+
+This backup is meant for a YuMi that has only on gripper which is attached to the right arm. Because of this, YuMi is expecting to only receive a gripper value for the right arm and not the left. YuMi is set up to wait for trajectories to be sent, construct a full trajectory, then send the full trajectory to the motion task to be executed. The speed of the arms is determined by the time_from_start variable provided in the [published joint trajectory](http://docs.ros.org/kinetic/api/trajectory_msgs/html/msg/JointTrajectory.html "Trajectory Messages - Joint Trajectory Documentation"). Since the full trajectoy is first constructed then sent to the motion task to be executed, there can be up to a few second delay between sending a trajectory and executing the trajectory. 
+
+**_Loading Backup System File_**
+Below are details on how to setup the YuMi controller using the system backup folder located [here](https://github.com/ethz-asl/yumi/blob/master/yumi_support/system_backups "YuMi System Backups Folder"). If you are not loading a system backup file but instead would like to confiure YuMi yourself, please skip to the next section and follow the instructions.
 
 1. Turn on YuMi and wait for the home screen to come up on the FlexPendant
 2. Connect YuMi to your computer using an Ethernet cable from the XP23 Service Port
@@ -31,22 +62,16 @@ __Part 8__ - _Controller Tab > Access Group > Request Write Access_
 __Part 10__ - _Controller Tab > Controller Tools > Backup Dropdown Menu > Restore Backup..._  
 __Part 12__ - _\<path_to_yumi_repo\>/yumi_support/system/backups/YuMi_Backup_Standard_
 
-Pull up Linux on a machine that is connected to YuMi by ethernet (mentioned in instruction #2 above) and ensure Linux is able to communicate with YuMi using the instructions given below in the __Check Communication with Controller from Linux__ section.
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
 
-After checking that Linux is able to communicate with YuMi, skip to the __Moving YuMi from ROS__ section to setup YuMi to be ready to accept ROS trajectories.
+### Updating YuMi Software and Firmware
 
-**_Question: What if the user has different grippers?_**
+To make sure the steps below will work properly, you need to check that the most up to date software has been loaded onto YuMi and the Smart Gripper package has been added as well. The steps to check this is listed below.
 
-#### _Simulated YuMi_
-**_Need to get RS license to write up tutorial_**  
-**_Question: Include system and station files for simulation?_**
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
 
-## Setting Up the Controller
-Below are instructions to setup the YuMi controller in RobotStudio to allow YuMi to be able to communicate with ROS. This works with both an existing YuMi and for simulation only purposes.
-
-**_Note:_** _If you are planning to use a simulated YuMi instead of using the real robot, you must be able to communicate between the machine running RobotStudio and the machine running Linux._
-
-#### _Existing YuMi_
+## Connecting to the YuMi Controller
+Below are instructions to setup the YuMi controller in RobotStudio to allow YuMi to be able to communicate with ROS. 
 
 1. Turn on YuMi and wait for the home screen to come up on the FlexPendant
 2. Connect YuMi to your computer using an Ethernet cable from the XP23 Service Port
@@ -58,83 +83,30 @@ Below are instructions to setup the YuMi controller in RobotStudio to allow YuMi
 
 You are now connected to the YuMi controller.
 
-**_Question: Does the robot appear on the full license?_**  
-**_Question: What about the grippers? Do they need to be added?_**
-
-#### _Simulated YuMi_
-
-1. Open RobotStudio 6.0 or newer
-2. Create an empty station (more information below)
-3. Add the YuMi robot using the ABB Robot Library (more information below)
-  * Can also add gripper, instructions for that are below
-4. Create controller from layout (more information below)
-  * **_Need to get RS license to write up tutorial_**
-  * **_Need to tell user to remember the system name. Suggest "YuMiROS"_**
-
-__Part 2__ - _New > Empty Station > Create_  
-__Part 3__ - _Home Tab > Build Station Group > ABB Library > Robots > IRB 14000_  
-__Part 4__ - _Home Tab > Build Station Group > Robot System > From Layout..._
-
-__Adding Grippers__
-**_Question: Give this its own section to explain the different types of grippers?_** 
-
-## Check Communication with Controller from Linux
-This step does not need to be done, but is highly recommended to ensure that you are able to communicate with either the real or simulated controller of YuMi. 
-
-Use the code below to check communication with YuMi from Linux. If you are able to communicate with the real or simulated controller for YuMi, continue on to the next section.
-
-#### _Existing YuMi_
-Open a terminal window in Linux, run the following command
-```bash
-ping 192.168.125.1
-```
-> This command sends some data packets to the device at the given IP address to see if it is able to get a response. 
-
-The default IP address of YuMi robots are 192.168.125.1, which if the ethernet port is connected properly between YuMi and your desktop, the YuMi controller should send back some packets of information. If the terminal indicates that it is not able to find the host, please take a look at the troubleshooting section below for a possible solution.
-
-#### _Simulated YuMi_
-Open a terminal window in Linux, run the following command replacing \<robotstudio_ip\> with the IP address of the machine running RobotStudio
-```bash
-ping <robotstudio_ip>
-```
-> This command sends some data packets to the device at the given IP address to see if it is able to get a response.
-
-If the terminal indicates that it is not able to find the host, please ensure that machine running RobotStudio is able to communicate with the machine running Linux. Also ensure that the correct IP address was used. To find the IP address of a Windows system, open up Command Prompt and run the code given below and the IP address will be listed as the IPv4 Address.
-```bash
-ipconfig
-```
-If this issue persists, please take a look at the troubleshooting section below for a possible solution.
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
 
 ## Transfer ROS Modules to Controller
 Below are instructions on how to move the ROS modules in this YuMi repo to the robot controller. The ROS module files can be found [here](https://github.com/ethz-asl/yumi/tree/master/yumi_support/rapid "ROS Modules").
 
-#### _Existing YuMi_
-After connecting to the controller, do the following to copy the ROS module and system files onto the YuMi controller using RobotStudio.
-
 1. Open up File Transfer (more information below)
   * The right side shows the files on YuMi, the left side shows the RobotStudio folder in Documents on your computer
 2. On the YuMi files side (right side), create a folder called ROS and go into that folder (more information below)
-3. On the PC Explorer side (left side), navigate to [ROS module files](https://github.com/ethz-asl/yumi/tree/master/yumi_support/rapid "ROS module files") in this repo
-4. Highlight all of the ROS module and system files, then click the right arrow button in the middle
+3. On the PC Explorer side (left side), navigate to the [ROS module files](https://github.com/ethz-asl/yumi/tree/master/yumi_support/rapid "ROS module files") that are included in this repo
+4. Highlight all of the ROS modules and system files, then click the right arrow button in the middle
+
+__Part 1__ - _Controller Tab > Controller Tools Group > File Transfer_
+__Part 2__ - _Right click > New Folder_
 
 All the ROS module and system files should now be in a folder called ROS in the Home directory of the YuMi controller.
 
-__Part 1__ - _Controller Tab > Controller Tools Group > File Transfer_  
-__Part 2__ - _Right click > New Folder_
+**_NOTE:_** To make sure that the PC Explorer side of the window (left side) is up to date with anyrecent changes made to the files that will be uploaded to YuMi, click the refresh button located on the top of the PC Explorer box.
 
-#### _Simulated YuMi_
-Open up File Explorer, and go to the following directory replacing \*System Name\* with the name you gave your system above when setting up the controller:
-```
-Documents > RobotStudio > Systems > \*System Name\* > Home
-```
-> Replace \*System Name\* with the name you have the system in the previous section
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
 
-Create a folder called "ROS" in the Home folder. Copy the files located here, and paste them into the newly created folder ROS.
+## Setup YuMi Controller
+Below are the instructions for adding the ROS modules in this YuMi repo to the robot controller's configuration.
 
-## Add ROS Modules to Controller
-Below are the instructions for adding the ROS modules in this YuMi repo to the robot controller's configuration. These steps are for both the real and the simulated controller for YuMi. 
-
-**_Note:_** _If you are using an existing YuMi, you will need write access in order to do the steps below. To get write access, on the Controller Tab click Request Write Access. On the FlexPendant a window will appear saying that a user is requesting right access. Click the Grant button in the pop window on the FlexPendant screen and then you will be able to do the steps below._
+**_Note:_** _You will need write access to YuMi from RobotStudio in order to do the steps below. To get write access, on the _Controller_ tab in RobotStudio click _Request Write Access_ located in the _Access_ button group. On the FlexPendant, a window will appear saying that a user is requesting right access. Click the _Grant_ button in the pop window on the FlexPendant screen and then you will be able to do the steps below._
 
 1. Open up the Configuration Editor on the Controller tab (more information below)
 2. Click "Task" on the left panel of the Configuration Editor Screen
@@ -143,7 +115,7 @@ Below are the instructions for adding the ROS modules in this YuMi repo to the r
 5. Click Ok and repeat until all tasks are finished
 6. Click "Automatic Loading of Modules" from the left panel of the screen
 7. Right click in the modules window and choose "New Automatic loading of modules..."
-8. Add the first module in the **_Modules_** table below, leave unnamed input blank
+8. Add the first module in the **_Modules_** table below, leave unnamed inputs blank
 9. Click Ok and repeat until all modules are finished
 10. Ensure all tasks and modules have been inputted correctly
 11. P-Start the controller to put changes into effect (more information below)
@@ -153,59 +125,87 @@ __Part 11__ - _Controller Tab > Controller Tools Group > Restart Dropdown > Rese
 
 **_Note:_** _If you are using an existing YuMi, the controller will reset and you will need to wait until the FlexPendant is back to the home screen_
 
-#### _Tasks_
+### _Tasks_
 > Keep all unnamed inputs in the table above as the default value
 
-|          Task          | Trust Level | Use Mechanical Unit Group |
-|:----------------------:|:-----------:|:-------------------------:|
-|  ROS_MotionServer_Left |   SysStop   |           rob_l           |
-| ROS_MotionServer_Right |   SysStop   |           rob_r           |
-|  ROS_StateServer_Left  |  No Safety  |           rob_l           |
-|  ROS_StateServer_Right |  No Safety  |           rob_r           |
+All the additional tasks are added as semistatic. This means these tasks are meant to run in the backgroun and are not supposed to be stopped or restarted during normal operation of YuMi.
 
-#### _Modules_
+|          Task          |    TYPE    | Trust Level | Use Mechanical Unit Group |
+|:----------------------:|:----------:|:-----------:|:-------------------------:|
+|  ROS_MotionServer_Left | SEMISTATIC |   SysStop   |           rob_l           |
+| ROS_MotionServer_Right | SEMISTATIC |   SysStop   |           rob_r           |
+|  ROS_StateServer_Left  | SEMISTATIC |  No Safety  |           rob_l           |
+|  ROS_StateServer_Right | SEMISTATIC |  No Safety  |           rob_r           |
+
+### _Modules_
 > Keep all unnamed inputs in the table above as the default value
 
-|                 File                 |          Task          | All Tasks |
-| ------------------------------------ |:----------------------:|:---------:|
-| HOME:/ROS/ROS_motionServer_left.mod  |  ROS_MotionServer_Left |           |
-| HOME:/ROS/ROS_motionServer_right.mod | ROS_MotionServer_Right |           |
-| HOME:/ROS/ROS_stateServer_left.mod   |  ROS_StateServer_Left  |           |
-| HOME:/ROS/ROS_stateServer_right.mod  |  ROS_StateServer_Right |           |
-| HOME:/ROS/ROS_motion_left.mod        |          ROB_L         |           |
-| HOME:/ROS/ROS_motion_right.mod       |          ROB_R         |           |
-| HOME:/ROS/ROS_common.sys             |                        |    Yes    |
-| HOME:/ROS/ROS_messages.sys           |                        |    Yes    |
-| HOME:/ROS/ROS_socket.sys             |                        |    Yes    |
+**_NOTE: If any changes are made the RAPID modules after these modules and tasks have been loaded to the controller, these changes will be overwritten each time YuMi is turned on then off. This is because changes made to the RAPID modules in RobotStudio does not also change the files located in memory. Due to this, adding the automatic loading of modules will overwrite whatever files are located in their assigned tasks when YuMi is started up._**
 
-## Moving YuMi from ROS
-All the relevant files have been added to YuMi using the instructions above. Below are instructions of how to set YuMi to be ready to accept ROS trajectory messages.
+There are three options for loading modules depending if you are using two grippers, two grippers with the real time scripts, or a gripper only on the right arm as described in the **_Using Existing System Backup File_** section above.
 
-#### _Existing YuMi_
-From this point on, a computer running RobotStudio is not needed to interface with YuMi. A computer running the RViz simulation of YuMi will need to be connected to YuMi to be able to control YuMi using ROS RViz. Instructions on how to run YuMi from ROS RViz can be found [here](https://github.com/ethz-asl/yumi/wiki "YuMi on ROS").
+**_Two Grippers_**
 
-If an error appears on the FlexPendant, click the Acknowledge button on the bottom right of the screen. Common errors that may appear are detailed below in the **_Common Errors on the FlexPendant_** section.
+|                     File                     |          Task          | All Tasks |
+| -------------------------------------------- |:----------------------:|:---------:|
+| HOME:/ROS/ROS_motionServer_left_gripper.mod  |  ROS_MotionServer_Left |           |
+| HOME:/ROS/ROS_motionServer_right_gripper.mod | ROS_MotionServer_Right |           |
+| HOME:/ROS/ROS_stateServer_left_gripper.mod   |  ROS_StateServer_Left  |           |
+| HOME:/ROS/ROS_stateServer_right_gripper.mod  |  ROS_StateServer_Right |           |
+| HOME:/ROS/ROS_motion_left_gripper.mod        |          ROB_L         |           |
+| HOME:/ROS/ROS_motion_right_gripper.mod       |          ROB_R         |           |
+| HOME:/ROS/HandDriver_left.sys                |          ROB_L         |           |
+| HOME:/ROS/HandDriver_right.sys               |          ROB_R         |           |
+| HOME:/ROS/ROS_common.sys                     |                        |    Yes    |
+| HOME:/ROS/ROS_messages.sys                   |                        |    Yes    |
+| HOME:/ROS/ROS_socket.sys                     |                        |    Yes    |
 
-1. On the FlexPendant, click the options menu on the top right and click Program Editor
-2. Click on T_ROB_L in the Tasks and PRograms menu
-3. Set the Program Pointer to Main in the Debug menu (more information below)
-4. Click Tasks and Programs button on the top menu bar
-5. Click on T_ROB_R, then click the Open button on the bottom right
-6. Set the Program Pointer to Main in the Debug menu
-7. Set YuMi in either manual (default) or automatic mode (description below)
-8. Click the play button on the bottom right of the FlexPendant
+**_Two Grippers Real Time_**
 
-__Part 3__ - _Debug (bottom menu bar) > PP to Main_  
-__Part 7__ - _Quick Menu (bottom right button) > Operating Panel (top button) > Operating Mode > \*Preferred Mode\*_
-> Preferred Mode can either be Manual or Automatic mode
+|                          File                          |          Task          | All Tasks |
+| ------------------------------------------------------ |:----------------------:|:---------:|
+| HOME:/ROS/ROS_motionServer_left_gripper_real_time.mod  |  ROS_MotionServer_Left |           |
+| HOME:/ROS/ROS_motionServer_right_gripper_real_time.mod | ROS_MotionServer_Right |           |
+| HOME:/ROS/ROS_stateServer_left_gripper.mod             |  ROS_StateServer_Left  |           |
+| HOME:/ROS/ROS_stateServer_right_gripper.mod            |  ROS_StateServer_Right |           |
+| HOME:/ROS/ROS_motion_left_gripper_real_time.mod        |          ROB_L         |           |
+| HOME:/ROS/ROS_motion_right_gripper_real_time.mod       |          ROB_R         |           |
+| HOME:/ROS/HandDriver_left.sys                          |          ROB_L         |           |
+| HOME:/ROS/HandDriver_right.sys                         |          ROB_R         |           |
+| HOME:/ROS/ROS_common.sys                               |                        |    Yes    |
+| HOME:/ROS/ROS_messages.sys                             |                        |    Yes    |
+| HOME:/ROS/ROS_socket.sys                               |                        |    Yes    |
+
+**_Only Right Gripper_**
+
+|                     File                     |          Task          | All Tasks |
+| -------------------------------------------- |:----------------------:|:---------:|
+| HOME:/ROS/ROS_motionServer_left.mod          |  ROS_MotionServer_Left |           |
+| HOME:/ROS/ROS_motionServer_right_gripper.mod | ROS_MotionServer_Right |           |
+| HOME:/ROS/ROS_stateServer_left.mod           |  ROS_StateServer_Left  |           |
+| HOME:/ROS/ROS_stateServer_right_gripper.mod  |  ROS_StateServer_Right |           |
+| HOME:/ROS/ROS_motion_left.mod                |          ROB_L         |           |
+| HOME:/ROS/ROS_motion_right_gripper.mod       |          ROB_R         |           |
+| HOME:/ROS/HandDriver_right.sys               |          ROB_R         |           |
+| HOME:/ROS/ROS_common.sys                     |                        |    Yes    |
+| HOME:/ROS/ROS_messages.sys                   |                        |    Yes    |
+| HOME:/ROS/ROS_socket.sys                     |                        |    Yes    |
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
+
+## Other Relevant Information Regarding YuMi
+
+**_Enabling Motors_**
+Occasionlly when YuMi is started up, the motors will be set to an off state. To turn the motors on, click the quick access menu button located at the bottom left of the TouchPendant screen. This will open a sidebar on the right of the screen. Click the top-most button **_???? THAT LOOKS LIKE WHAT ????_** to pull up **_???? WHAT DOES IT PULL UP ????_**. Under the text **_???? WHAT TEXT ????_** click the on _On_ button to turn the motors on. From this menu, the running modes of automatic and manual can be changed as well as described in the next section below.
 
 **_Manual vs Automatic Mode_**  
 By default, YuMi is set in Manual mode. In manual mode, the controller limits the max speed of arm movements to 250 millimeters per second (mm/s). Automatic mode allows YuMi to move up to 2 meters per second (m/s). Manual mode should be used for testing code to make sure the paths do not cause any collisions with external objects and to make sure that YuMi moves in the way you expect it to. After the code has been tested, Automatic mode can be used if higher speeds are required for the desired task.
 
-**_Question: Does this actually change the speed for ROS or does it have a constant speed?_**
-
 **_Common Errors on the FlexPendant_**  
 Below is a common error that appears on the FlexPendant. This is a common issue with YuMi robots that may come up when turning on or retting the controller. This is normal, in most cases this error doesn't affect the robot. Be sure to acknowledge the message each time it appears.
+
+When YuMi first attempts to communicate with the grippers, the connections gets dropped. YuMi quickly re-establishes this connections which is why this error doesn't affect the robot in most cases.
+
 ```
 Event Message 71367
 No communication with I/O device
@@ -215,38 +215,8 @@ During Start-up no communication was established ...
 ...
 ```
 
-#### _Simulated YuMi_
-If RobotStudio has been restarted, open the station that was used to set the configurations mentioned above. This can be done using _File > Open_.
+**_Comments on Creating and Restoring from Backups_**
 
-1. Open up the Virtual FlexPendant (more information below)
-  * If any errors come up, click the Acknowledge button on the bottom right
-2. Open up the options menu by clicking the button on the top left and click Program Editor
-3. Click on T_ROB_L in the Tasks and PRograms menu
-4. Set the Program Pointer to Main in the Debug menu (more information below)
-5. Click Tasks and Programs button on the top menu bar
-6. Click on T_ROB_R, then click the Open button on the bottom right
-7. Set the Program Pointer to Main in the Debug menu
-8. Set YuMi in either manual (default) or automatic mode (description below)
-9. Click the play button on the bottom right of the FlexPendant
-
-**_Need to add turning motors on and enabling motors_**
-
-__Part 1__ - _Controller Tab > Controller Tools Group > FlexPendant > Virtual FlexPendant_
-__Part 3__ - _Debug (bottom menu bar) > PP to Main_  
-__Part 8__ - _Quick Menu (bottom right button) > Operating Panel (top button) > Operating Mode > \*Preferred Mode\*_
-
-**_Manual vs Automatic Mode_**  
-By default, YuMi is set in Manual mode. In manual mode, the controller limits the max speed of arm movements to 250 millimeters per second (mm/s). Automatic mode allows YuMi to move up to 2 meters per second (m/s). Manual mode should be used for testing code to make sure the paths do not cause any collisions with external objects and to make sure that YuMi moves in the way you expect it to. After the code has been tested, Automatic mode can be used if higher speeds are required for the desired task.
-
-## Moving Forward
-After the steps above have been completed and YuMi has been reset using P-Start, then YuMi has all the files and configurations to receive ROS trajectories. An existing robot will retain these configurations even after being turned off and back on. 
-
-If the robot is turned of and turned back on (or RobotStudio is restarted for the simulated robot), repeat the instructions in the __Moving YuMi from ROS__ section to set YuMi to be ready to receive ROS trajectories.
-
-### _Saving the Station for Future Use_
-Below are instructions on how to save the current configuration for future use.
-
-#### _Existing YuMi_
 Whenever major changes are going to be done to the YuMi system (adding/deleting large amounts of code, changing system configurations, etc), be sure to create a system backup before going ahead and making the modifications. It is advised to create a system backup after setting up the controller using the instructions above. Instructions for creating and restoring from system backups is shown below.
 
 **_Creating a System Backup_**
@@ -272,21 +242,14 @@ __Part 3__ - _Controller Tab > Controller Tools > Backup Dropdown Menu > Create 
 __Part 1__ - _Controller Tab > Access Group > Request Write Access_  
 __Part 3__ - _Controller Tab > Controller Tools > Backup Dropdown Menu > Restore Backup..._
 
-#### _Simulated YuMi_
-**_Need to get RS license to write up tutorial_**
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
 
-## Troubleshooting
+## Moving Forward
+After the steps above have been completed and YuMi has been reset using P-Start, then YuMi has all the files and configurations to receive ROS trajectories. YuMi will retain these configurations even after being turned off and back on.
 
-#### _YuMi Does Not Show Up in the ABB Library_
-YuMi is only available on RobotStudio 6.0 or newer. In order to install this version of RobotStudio, you must have Windows 8.1 or newer installed in your machine.
+The following two wiki pages describes the final steps neccessary to connect YuMi with ROS now that is has been configured properly. Follow the instructions listed on these pages in the order given below.
 
-#### _Error Communicating with YuMi from either Linux or Windows_
-Solutions given in this section may also work with Parallels on Windows and/or other virtual machine softwares, but these steps have only been tested with Parallels Mac.
+1. [Setting up YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting up YuMi")
+2. [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
 
-**_Add Parallels Networking stuff_**
-
-#### _I Am Not Able to Load a Previously Made Station for My Simulated YuMi_
-After setting up the YuMi robot as detailed above, saving the station, and closing the program, there have been some issues reopening a previously saved station. If this occurs on the station that you used to setup with simulated YuMi with ROS, you will need to redo the steps above in order to setup a new simulated YuMi.
-
-#### _Does RobotStudio Exist for Other Operating Systems?_
-Currently, ABB has only developed RobotStudio for Windows.
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#yumi-ros-integration-in-robotstudio "Back to top")
