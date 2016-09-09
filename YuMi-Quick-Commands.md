@@ -11,6 +11,7 @@ The purpose of the YuMi quick commands is to make it easier to execute the necce
   * [Loading an Existing YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#loading-an-existing-yumi-into-ros "Loading an Existing YuMi into ROS")
   * [Executing State and Motion Servers for an Existing YuMi](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#executing-state-and-motion-servers-for-an-existing-yumi "Executing State and Motion Servers for an Existing YuMi")
   * [Generating YuMi RAPID Modules](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#generating-yumi-rapid-modules "Generating YuMi RAPID Modules")
+  * [Running YuMi Leap Interface Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-leap-interface-script "Running YuMi Leap Interface Script")
   * [Running the YuMi Node](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node "Running the YuMi Node")
   * [Running the YuMi Node Interface Script](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-yumi-node-interface-script "Running the YuMi Node Interface Script")
   * [Running the Interface Script Between YuMi and MoveIt! (Deprecated)](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#running-the-interface-script-between-yumi-and-moveit-deprecated "Running the InterfaceScript Between YuMi and MoveIt! (Deprecated)")
@@ -29,11 +30,14 @@ Below is a list of the YuMi quick commands along with a short description. All o
 
 |   Command   |                                  Description                                  |
 |:-----------:|:-----------------------------------------------------------------------------:|
-|  yumi_demo  |                         Load a simulated YuMi into ROS                        |
-| yumi_server | Run the motion and state servers used to communicate with the YuMi controller |
-|     yumi    |       Load a real YuMi into ROS using feedback from the YuMi controller       |
-|  yumi_lead  | Run the [YuMi lead through script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/lead_through.cpp "YuMi Lead Through Script") for generating RAPID modules                |
-| yumi_moveit | Run the [YuMi Moveit! interface](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/moveit_interface.cpp "YuMi Moveit! Interface") for interfacing MoveIt! capabilities with YuMi       |
+|    yumi_demo     |                         Load a simulated YuMi into ROS                        |
+|       yumi       |       Load a real YuMi into ROS using feedback from the YuMi controller       |
+|    yumi_server   | Run the motion and state servers used to communicate with the YuMi controller |
+|     yumi_node    | Run the [YuMi node](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/yumi_node.cpp "YuMi Node") for interfacing with MoveIt! software                |
+|  yumi_interface  | Run the [YuMi node interface script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/yumi_interface.cpp "YuMi Node Interface Script") for interfacing with the YuMi node                |
+|     yumi_leap    | Run the [YuMi Leap Motion interface script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/leap_interface.cpp "YuMi Leap Motion Interface Script") for interfacing with the Leap Motion sensor                |
+|     yumi_lead    | Run the [YuMi lead through script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/lead_through.cpp "YuMi Lead Through Script") for generating RAPID modules                |
+|    yumi_moveit   | Run the [YuMi Moveit! interface](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/moveit_interface.cpp "YuMi Moveit! Interface") (Deprecated)       |
 
 Below shows the command line equivalents of running the YuMi quick commands. Please not that the additional parameters shown in the next section cannot be used the same way as they are used when executing with YuMi quick commands. For more information, please look at the **_List of Additional Parameters for YuMi Quick Commands_** section.
 
@@ -60,6 +64,11 @@ roslaunch yumi_scripts yumi_node.launch
 ```bash
 yumi_interface
 rosrun yumi_scripts yumi_interface
+```
+
+```bash
+yumi_leap
+roslaunch yumi_scripts leap_interface.launch
 ```
 
 ```bash
@@ -275,6 +284,20 @@ If the user would like to use the same file name but for both arms, and start th
 yumi_lead test_file both debug
 ```
 > Please note that the order of the parameters **does** matter
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
+
+---
+
+### _Running YuMi Leap Interface Script_
+
+Executing the **yumi_leap** command in a terminal window will execute the launch file that will first loading the [default configuration parameters file](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/config.yaml "Configuration File") into the ROS parameters server, then will execute the YuMi leap interface script. More information on how to use the leap motion interface script can be found on the [YuMi Leap Motion Interface Wiki Page(https://github.com/ethz-asl/yumi/wiki/YuMi-Node "YuMi Leap Motion Interface Wiki Page").
+
+To execute the YuMi node, run the following command:
+
+```bash
+yumi_leap
+```
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands#yumi-quick-commands-information "Back to Top")
 
