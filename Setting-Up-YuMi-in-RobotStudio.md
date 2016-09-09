@@ -3,19 +3,14 @@ The process of setting up the YuMi controller to be able to communicate in ROS i
 
 **_Sections_**
 
-[Before Setting Up the Controller]("Before Setting Up the Controller")
-* [Using an Existing System Backup File]("Using an Existing System Backup File")
-* [Updating YuMi Software and Firmware]("Updating YuMi Software and Firmware")
-
-[Connecting to the Controller]("Setting Up the Controller")
-
-[Transfer ROS Modules to Controller]("Transfer ROS Modules to Controller")
-
-[Setup YuMi Controller]("Setup YuMi Controller")
-
-[Other Relevant Information Regarding YuMi]("Other Relevant Information Regarding YuMi")
-
-[Moving Forward]("Moving Forward")
+* [Before Setting Up the Controller](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#before-setting-up-the-controller "Before Setting Up the Controller")
+  * [Using an Existing System Backup File](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#using-an-existing-system-backup-file "Using an Existing System Backup File")
+  * [Updating YuMi Software and Firmware](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#updating-yumi-software-and-firmware "Updating YuMi Software and Firmware")
+* [Connecting to the YuMi Controller](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#connecting-to-the-yumi-controller "Connecting to the YuMi Controller")
+* [Transfer ROS Modules to Controller](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#transfer-ros-modules-to-controller "Transfer ROS Modules to Controller")
+* [Setup YuMi Controller](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#setup-yumi-controller "Setup YuMi Controller")
+* [Other Relevant Information Regarding YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#other-relevant-information-regarding-yumi "Other Relevant Information Regarding YuMi")
+* [Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi-in-RobotStudio#moving-forward "Moving Forward")
 
 ## Before Setting Up the Controller
 **_Question: How to download RobotWare for grippers?_**
