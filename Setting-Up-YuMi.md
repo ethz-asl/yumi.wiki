@@ -186,3 +186,8 @@ Once this is done, then uncheck each of the state and motion server tasks, and c
 <p align="center">Figure 19. Only Motion Tasks Set to Active.</p>
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
+
+## Moving Forward
+YuMi is now ready to connect with a computer running ROS. The following wiki page describes the final steps neccessary to connect YuMi with ROS.
+
+1. [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
