@@ -19,6 +19,8 @@ _Sections_
 * [Moving the Gripper Using the TouchPendant](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-the-gripper-using-the-touchpendant "Moving the Gripper Using the TouchPendant")
 * [State or Motion Server Task Error](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#state-or-motion-server-task-error "State or Motion Server Task Error")
 
+[Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#other-basic-functionality "Moving Forward")
+
 ## Home Screen
 
 Once the YuMi has been turned on, the TouchPendant screen should be similar to **Figure 1** below once the YuMi OS has been loaded. There are four buttons on this screen. 
@@ -191,3 +193,5 @@ Once this is done, then uncheck each of the state and motion server tasks, and c
 YuMi is now ready to connect with a computer running ROS. The following wiki page describes the final steps neccessary to connect YuMi with ROS.
 
 1. [Setting up ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS "Setting up ROS")
+
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-through-the-touchpendant "Back to Top")
