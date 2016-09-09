@@ -2,17 +2,12 @@
 
 #### _Sections_
 
-[Loading an Existing vs Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-vs-simulated-yumi-into-ros "Loading an Existing vs Simulated YuMi into ROS")
-
-[Working With Only a Simulated YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#working-with-only-a-simulated-yumi "Working With Only a Simulated YuMi")
-
-[Before Connecting to YuMi from ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#before-connecting-to-yumi-from-ros "Before Connecting to YuMi from ROS")
-
-[Starting YiMi State/Motion Servers and Motion Tasks in ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#starting-yumi-statemotion-servers-and-motion-tasks-in-ros "Starting YuMi State/Motion Servers and Motion Tasks in ROS")
-
-[Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-yumi-into-ros "Loading YuMi into ROS")
-
-[Functionality of YuMi in RViz](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#functionality-of-yumi-in-rviz "Functionality of YuMi in RViz")
+* [Loading an Existing vs Simulated YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-an-existing-vs-simulated-yumi-into-ros "Loading an Existing vs Simulated YuMi into ROS")
+* [Working With Only a Simulated YuMi](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#working-with-only-a-simulated-yumi "Working With Only a Simulated YuMi")
+* [Before Connecting to YuMi from ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#before-connecting-to-yumi-from-ros "Before Connecting to YuMi from ROS")
+* [Starting YiMi State/Motion Servers and Motion Tasks in ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#starting-yumi-statemotion-servers-and-motion-tasks-in-ros "Starting YuMi State/Motion Servers and Motion Tasks in ROS")
+* [Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-yumi-into-ros "Loading YuMi into ROS")
+* [Functionality of YuMi in RViz](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#functionality-of-yumi-in-rviz "Functionality of YuMi in RViz")
 
 ## Loading an Existing vs Simulated YuMi Into ROS
 
