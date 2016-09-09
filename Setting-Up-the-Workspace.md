@@ -10,7 +10,7 @@ The purpose of the [workspace setup file](https://github.com/ethz-asl/yumi/blob/
 ## Before Setting Up the Workspace
 Before setting up the workspace, the [Leap Motion SDK](https://developer.leapmotion.com/v2 "Leap Motion SDK") needs to be downloaded and extracted. The extracted folder should be called _LeapDeveloperKit\_2.3.1+31549\_linux_. Open this folder, and find the subfolder called _LeapSDK_. Copy this folder to your home directory. Once the _LeapSDK_ folder is in the home directory, then follow the steps in the next section to setup the YuMi ROS workspace.
 
-**_NOTE:_** If the _LeapSDK_ folder is not in your home directory before continuing, then the steps shown below will not work properly and may cause issues with building the YuMi ROS workspace and/or lose functionality in the repo.
+**_NOTE:_** If the _LeapSDK_ folder is not in your home directory before continuing, then the steps shown below will not work properly and may cause issues with building the YuMi ROS workspace and/or lose functionality in the repo. Also, do not change the name of this folder since the workspace setup file requires the original name.
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace#setting-up-the-workspace "Back to Top")
 
