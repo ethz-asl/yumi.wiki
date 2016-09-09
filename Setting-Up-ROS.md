@@ -10,11 +10,9 @@ Below describes the steps of how to connect to YuMi through ROS along with a des
 * [Loading YuMi into ROS](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#loading-yumi-into-ros "Loading YuMi into ROS")
 * [Functionality of YuMi in RViz](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#functionality-of-yumi-in-rviz "Functionality of YuMi in RViz")
 
-## Loading an Existing vs Simulated YuMi Into ROS
+## Existing vs Simulated YuMi Into ROS
 
-The difference between loading an existing YuMi into ROS compared to a simulated YuMi is that the joint states of the YuMi arms are updated by the existing YuMi using the state server, while the joint states of a simulated YuMi is not provided by an outside system. For this reason before loading YuMi into ROS, if it is being interfaced with a existing YuMi, the state and motion servers need to be executed and connected with the existing YuMi. The state server is used to receive input from the existing YuMi in regards to the current joint values for the arms which is then published to the _joint\_states_ topic. Then when YuMi is loaded into ROS, the position of YuMi is updated to the joint states being published to the _/joint_states_ topic.
-
-[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#setting-up-ros-for-yumi-interface "Back to Top")
+Talk about topics
 
 ## Working With Only a Simulated YuMi
 
@@ -33,7 +31,7 @@ All of the functionality of working with an existing YuMi described in the wiki 
 
 Before interfacing YuMi with ROS, ensure that YuMi has been setup properly as described in the [Setting Up YuMi wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting Up YuMi Wiki Page").
 
-Once all tasks have been executed and are waiting for a connection, then the state and motions servers can be executed from ROS as described in the next section. The way to check if all tasks are waiting for a connection, the TouchPendant should have the text shown below four times (once for each server).
+Once all tasks have been executed and are waiting for a connection, then the state and motions servers can be executed from ROS as described in the next section. The way to check if all the server tasks are waiting for a connection, the TouchPendant should have the text shown below four times (once for each server task).
 
 ```bash
 Waiting for connection.
@@ -41,13 +39,9 @@ Waiting for connection.
 
 #### _For Running the Lead Through Script_
 
-If the [lead through script](https://github.com/ethz-asl/yumi/blob/master/yumi_scripts/src/lead_through.cpp "YuMi Lead Through Script") is planned to be run with an existing YuMi, then only the state server tasks should be set to active before clicking the play button. For information on how to set tasks to active/inactive, please refer to the [Setting Up YuMi wiki page](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi "Setting Up YuMi Wiki Page"). 
+The lead through script only requires the state servers to be running as described in the [lead through script wiki page](https://github.com/ethz-asl/yumi/wiki/YuMi-Lead-Through "Lead Through Script Wiki Page"). Since the state servers are semi-static (runs as a background task), then these should be executed automatically when YuMi has been turned on and the YuMi OS has been loaded unless one of the state servers has run into an error. 
 
-Once the state servers have been executed and are waiting for a connection, then the state servers can be executed from ROS as described in the next section. The way to check if the state servers are waiting for a connection, the TouchPendant should have the text shown below two times (once for each state server).
-
-```bash
-Waiting for connection.
-```
+To check if the state servers are running properly, then click the quick access menu button on the bottom right of the TouchPendant screen, click the bottom button (large hollow circle connected to three smaller solid circles) to pull up the active tasks list. If the status of both state servers is _Go_, then the state servers are running properly for interfacing with the lead through script.
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#setting-up-ros-for-yumi-interface "Back to Top")
 
@@ -80,7 +74,7 @@ yumi_server two_grippers state_servers_only
 
 If you are not using YuMi quick commands, please find the equivalent command on the [YuMi quick commands page](https://github.com/ethz-asl/yumi/wiki/YuMi-Quick-Commands "YuMi Quick Commands Page").
 
-Check the TouchPendant to ensure that a connection was made with the two state servers. To check this, the text below should be displayed twice on the screen of the TouchPendant. If the text below is not displayed twice, then exit the yumi server node (ctrl + c) and execute the **yumi_server** command again shown above. Repeat this process until the text below is displayed twice indicating all four servers have been connected with the servers in ROS.
+Check the TouchPendant to ensure that a connection was made with the two state servers. To check this, the text below should be displayed twice on the screen of the TouchPendant. If the text below is not displayed twice, then exit the yumi server node (ctrl + c) and execute the **yumi_server** command again shown above. Repeat this process until the text below is displayed twice indicating the two state servers have been connected with the state servers in ROS.
 
 ```bash
 Client at 192.168.125.20
