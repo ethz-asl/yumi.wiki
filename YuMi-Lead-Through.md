@@ -202,7 +202,7 @@ _Layout of simple module:_
 4. LOCAL VAR robtarget p1 := \[[position],[orientation],[configuration_data],[external_axis]\];
 5. PROC main()
 6. MoveSync s1;
-7. Move p1
+7. Move p1;
 8. OpenHand;
 9. CloseHand;
 10. ENDPROC
