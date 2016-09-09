@@ -1,4 +1,5 @@
 # Setting up ROS for YuMi Interface
+Below describes the steps of how to connect to YuMi through ROS along with a description of some of the basic functionality that this repo priovides.
 
 #### _Sections_
 
