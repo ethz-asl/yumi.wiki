@@ -5,13 +5,10 @@ The purpose of the [YuMi MoveIt! interface script](https://github.com/ethz-asl/y
 
 #### _Sections_
 
-[Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#before-running-the-script "Before Running the Script")
-
-[Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "Starting the Script")
-
-[How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "How to Use the Script")
-
-[ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
+* [Before Running the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#before-running-the-script "Before Running the Script")
+* [Starting the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "Starting the Script")
+* [How to Use the Script](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#how-to-use-the-script "How to Use the Script")
+* [ABB YuMi RAPID Module Conventions Used](https://github.com/ethz-asl/yumi/wiki/YuMi-MoveIt!-Interface-(Deprecated)#abb-yumi-rapid-module-conventions-used "ABB YuMi RAPID Module Conventions Used")
 
 ## Before Running the Script
 
