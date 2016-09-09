@@ -121,6 +121,6 @@ The workspace around YuMi (table and support) is the current setup of YuMi at ET
 To understand how to use RViz and do path planning with a manipulator, please refer to the [ROS Tutorial](http://wiki.ros.org/rviz/Tutorials "RViz ROS Tutorial")
 
 #### _Interface Scripts_
-A variety of scripts have been made to interface with YuMi through the MoveIt! software. Each of these scripts have their own documentation page, and their links can be found at the home page of the [YuMi Wiki home page](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page").
+A variety of scripts have been made to interface with YuMi through the MoveIt! software. Each of these scripts have their own documentation page, and their links can be found at the home page of the [YuMi wiki](https://github.com/ethz-asl/yumi/wiki "YuMi Wiki Home Page").
 
 [Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-ROS#setting-up-ros-for-yumi-interface "Back to Top")
