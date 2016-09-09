@@ -4,22 +4,19 @@ Below list the steps of how to properly setup YuMi to interface with ROS using t
 
 **_Sections_**
 
-[Home Screen](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#home-screen "Home Screen")
-
-[Setup YuMi for ROS Interface](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-for-ros-interface "Setup YuMi for ROS Interface")
-* [Set All Tasks to Active](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#set-all-tasks-to-active "Set All Tasks to Active")
-* [Set Program Pointer to Main Function for All Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#set-program-pointer-to-main-function-for-all-tasks "Set Program Pointer to Main Function for All Tasks")
-* [Running the Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#running-the-tasks "Running the Tasks")
-* [Stopping and Re-Running the Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#stopping-and-re-running-the-tasks "Stopping and Re-Running the Tasks")
-* [Errors](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#errors "Errors")
-
-[Other Basic Functionality](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#other-basic-functionality "Other Basic Functionality")
-* [Enabling Lead Through Mode](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#enabling-lead-through-mode "Enabling Lead Through Mode")
-* [Changing Gripper IP](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#changing-gripper-ip "Changing Gripper IP")
-* [Moving the Gripper Using the TouchPendant](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-the-gripper-using-the-touchpendant "Moving the Gripper Using the TouchPendant")
-* [State or Motion Server Task Error](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#state-or-motion-server-task-error "State or Motion Server Task Error")
-
-[Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-forward "Moving Forward")
+* [Home Screen](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#home-screen "Home Screen")
+* [Setup YuMi for ROS Interface](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#setup-yumi-for-ros-interface "Setup YuMi for ROS Interface")
+  * [Set All Tasks to Active](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#set-all-tasks-to-active "Set All Tasks to Active")
+  * [Set Program Pointer to Main Function for All Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#set-program-pointer-to-main-function-for-all-tasks "Set Program Pointer to Main Function for All Tasks")
+  * [Running the Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#running-the-tasks "Running the Tasks")
+  * [Stopping and Re-Running the Tasks](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#stopping-and-re-running-the-tasks "Stopping and Re-Running the Tasks")
+  * [Errors](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#errors "Errors")
+* [Other Basic Functionality](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#other-basic-functionality "Other Basic Functionality")
+  * [Enabling Lead Through Mode](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#enabling-lead-through-mode "Enabling Lead Through Mode")
+  * [Changing Gripper IP](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#changing-gripper-ip "Changing Gripper IP")
+  * [Moving the Gripper Using the TouchPendant](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-the-gripper-using-the-touchpendant "Moving the Gripper Using the TouchPendant")
+  * [State or Motion Server Task Error](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#state-or-motion-server-task-error "State or Motion Server Task Error")
+* [Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-forward "Moving Forward")
 
 ## Home Screen
 
