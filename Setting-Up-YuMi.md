@@ -19,7 +19,7 @@ _Sections_
 * [Moving the Gripper Using the TouchPendant](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-the-gripper-using-the-touchpendant "Moving the Gripper Using the TouchPendant")
 * [State or Motion Server Task Error](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#state-or-motion-server-task-error "State or Motion Server Task Error")
 
-[Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#other-basic-functionality "Moving Forward")
+[Moving Forward](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#moving-forward "Moving Forward")
 
 ## Home Screen
 
