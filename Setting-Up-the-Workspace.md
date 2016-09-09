@@ -12,6 +12,8 @@ Before setting up the workspace, the [Leap Motion SDK](https://developer.leapmot
 
 **_NOTE:_** If the _LeapSDK_ folder is not in your home directory before continuing, then the steps shown below will not work properly and may cause issues with building the YuMi ROS workspace and/or lose functionality in the repo.
 
+[Back to top](https://github.com/ethz-asl/yumi/wiki/Setting-Up-the-Workspace#setting-up-the-workspace "Back to Top")
+
 ## Initialize and Setup Workspace
 A bash file has been made in order to full initialize and setup the YuMi ROS workspace. Please be familiar with the contents of this file before setting up the workspace
 
