@@ -2,7 +2,7 @@
 
 Below list the steps of how to properly setup YuMi to interface with ROS using the TouchPendant. This wiki page will also show some useful functionality that is provided in the TouchPendant.
 
-_Sections_
+**_Sections_**
 
 [Home Screen](https://github.com/ethz-asl/yumi/wiki/Setting-Up-YuMi#home-screen "Home Screen")
 
